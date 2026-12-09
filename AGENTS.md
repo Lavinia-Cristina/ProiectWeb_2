@@ -77,25 +77,38 @@ without new evidence. A rejected proposal is added there with the reason.
 <!-- graffino-agentic:end -->
 
 ## 1. What this repo is
-Proiectul II (**P36 · Cotele râurilor și alerte de inundații**): a visual web application
-for tracking river water levels and flood alerts. Brand-new repository; application code,
-tech stack, and UI screens are not created yet.
+Proiectul II (**P36 · Cotele râurilor și alerte de inundații** — Județul Sibiu / Bazinul
+hidrografic Olt): a web application for tracking river water levels and flood alerts.
 
 ## 2. Stack and commands
-Stack: undecided (see `Q-001` in `docs/agents/OPEN-QUESTIONS.md`).
+Stack (`D-001`): Node.js (ESM, `>=20`, LTS 22 in Docker/CI) + Express + PostgreSQL 16.
 
 ```bash
-# Ledger check (run from repo root; use `python` on Windows if `python3` is a store stub)
+# Ledger check
 python3 docs/agents/tools/ledger-lint.py
 python3 docs/agents/tools/ledger-lint.py --fix
 
-# Install / build / run / test / lint: not set yet (pending Q-001)
+# Local DB, migrations, seed, run
+docker compose up -d db
+npm ci
+npm run migrate
+npm run seed
+npm start
+
+# Quality checks
+npm run lint
+npm test
+npm audit --omit=dev --audit-level=high
+
 # Screenshot (visual app): not set yet (pending Q-002)
 ```
 
 ## 3. Layout
-- `docs/agents/` — decisions, patterns, contracts, open questions, architecture, and ledger lint tool.
-- `docs/design/` — UI design guardrails (`DESIGN.md`), screen/component registry (`registry.yaml`), `mocks/`, and `screens/`.
+- `src/` — Express app, fail-fast config, PostgreSQL pool/migrations/seed, auth, and minimal UI.
+- `migrations/` — Versioned plain SQL migrations (`D-003`).
+- `test/` — Unit and real-PostgreSQL integration tests (`node:test`).
+- `scripts/` — Operational verification scripts (`smoke.sh`).
+- `docs/` — Project brief (`brief.md`), traceability (`REQUIREMENTS.md`), deploy (`DEPLOY.md`), `agents/` ledger, and `design/` guardrails.
 - `.claude/` — `/plan` and `/build` skills and `planner` / `builder` agents.
 
 ## 4. Rules for this repo
@@ -103,12 +116,14 @@ python3 docs/agents/tools/ledger-lint.py --fix
 - Write agent docs and ledger entries in plain, short English.
 
 ## 5. Release
-Default branch: `main` (no remote configured yet; release flow pending `Q-005`).
+Default branch: `main` (`origin`: `https://github.com/Lavinia-Cristina/ProiectWeb_2.git`).
+Production (`D-002`): Render Web Service (auto-deploy from `main`) + Neon PostgreSQL.
 Never push, tag, release, or deploy without the user's explicit go.
 
 ## 6. Definition of done
-- Test command passes (not run: no test suite yet, pending `Q-001`).
-- Build / type-check command passes (not run: no build setup yet, pending `Q-001`).
-- Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md` (command pending `Q-002`).
-- `docs/agents/tools/ledger-lint.py` passes.
+- `npm run lint` passes (ESLint + syntax checks).
+- `npm test` passes against a real PostgreSQL 16 instance.
+- `npm audit --omit=dev --audit-level=high` passes.
+- Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md` (pending `Q-002`; Phase A+B skeleton checked manually in browser).
+- `python3 docs/agents/tools/ledger-lint.py` passes.
 - New practices recorded as `candidate` patterns; open points recorded as `Q-` entries.
