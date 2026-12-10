@@ -11,6 +11,7 @@
 - D-002 · Production hosting and CI/CD
 - D-003 · Versioned plain SQL migrations
 - D-004 · Security baseline (auth, DB rate limit, fail-fast secrets, headers)
+- D-005 · Design token system, hydrological semantics, and zero inline CSS/JS
 
 ---
 
@@ -41,3 +42,11 @@
 - **Rule:** Enforce fail-fast env validation (`DATABASE_URL` and `SESSION_SECRET` required with zero fallback secrets; `SESSION_SECRET` >= 32 chars in production; `BASE_URL` normalized and double-protocol URLs rejected). Hash passwords with `crypto.scryptSync` + per-user random salt, sign sessions with HMAC-SHA256 in `HttpOnly; SameSite=Lax` (`Secure` in prod) cookies (`p36_session`), enforce server-side RBAC (`401`/`403`) for `abonat` and `admin`, persist login rate limiting in PostgreSQL (`login_rate_limits`, default 5 failed attempts / 15 min), set `trust proxy = 1`, and use Helmet with strict CSP and HSTS in production.
 - **Why:** Incorporates Proiect I security lessons (`SEC-01`..`SEC-05`) from commit 1.
 - **Evidence:** `docs/brief.md`, `src/config.js`, `src/auth/password.js`, `src/auth/session.js`, `src/auth/rateLimit.js`, `src/middleware/auth.js`, `src/app.js`.
+
+
+## D-005 · Design token system, hydrological semantics, and zero inline CSS/JS
+- **Status:** approved
+- **Confirmed:** 2026-12-10
+- **Rule:** All P36 UI mocks and application HTML must use only the approved Light/Dark design tokens in `docs/design/DESIGN.md` (`prefers-color-scheme: dark` + manual `html[data-theme]` toggle, ≥ 4.5:1 text contrast, ≥ 3:1 UI/focus contrast, ≥ 44px `--touch-min` hit targets, tabular numerals, and INHGA/ABA Olt semantic statuses `normal`, `atentie`, `inundatie`, `pericol`, `stale` paired with geometric symbols and Romanian labels). Never write inline `style="..."` attributes, inline `<script>` blocks, or inline event handlers (`onclick=...`); keep all styling in external CSS stylesheets and interactivity in external CSP-safe scripts.
+- **Why:** Guarantees accessible hydrological warning readability across Light/Dark themes and mobile/desktop viewports while staying compatible with `D-004` strict Helmet CSP.
+- **Evidence:** `docs/design/DESIGN.md`, `docs/design/registry.yaml`, `docs/design/mocks/mock-theme.css`, `docs/design/mocks/mock-preview.js`, `docs/design/mocks/DS-02.html`, `docs/design/mocks/DS-04.html`.

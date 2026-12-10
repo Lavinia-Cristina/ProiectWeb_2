@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DS-02 · Situație Hidrologică &amp; Hartă Stații — P36 Cibin / Sibiu (MOCK PREVIEW)</title>
+  <link rel="stylesheet" href="./mock-theme.css">
+  <script src="./mock-preview.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Sari la conținutul principal</a>
+
+  <!-- Draft Mock Review Toolbar -->
+  <aside class="mock-toolbar" aria-label="Controale previzualizare mock DS-02">
+    <div class="mock-toolbar-inner">
+      <div class="mock-toolbar-meta">
+        <span class="mock-pill">MOCK PREVIEW · APPROVED · DS-02</span>
+        <nav class="mock-screen-nav" aria-label="Comută ecranul mock">
+          <a class="mock-screen-link" href="./DS-02.html" aria-current="page">DS-02 · Hartă &amp; Stații</a>
+          <a class="mock-screen-link" href="./DS-04.html">DS-04 · Localitate</a>
+        </nav>
+      </div>
+      <div class="mock-controls">
+        <div class="mock-group" role="group" aria-label="Stare previzualizare">
+          <span class="mock-group-label">Stare:</span>
+          <button type="button" class="mock-btn" data-state-btn="success" aria-pressed="true">Succes</button>
+          <button type="button" class="mock-btn" data-state-btn="loading" aria-pressed="false">Încărcare</button>
+          <button type="button" class="mock-btn" data-state-btn="empty" aria-pressed="false">Gol</button>
+          <button type="button" class="mock-btn" data-state-btn="error" aria-pressed="false">Eroare</button>
+          <button type="button" class="mock-btn" data-state-btn="long" aria-pressed="false">Text lung</button>
+        </div>
+        <div class="mock-group" role="group" aria-label="Temă previzualizare">
+          <span class="mock-group-label">Temă:</span>
+          <button type="button" class="mock-btn" data-theme-toggle="light" aria-pressed="false">Luminos</button>
+          <button type="button" class="mock-btn" data-theme-toggle="dark" aria-pressed="false">Întunecat</button>
+          <button type="button" class="mock-btn" data-theme-toggle="system" aria-pressed="true">Sistem</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="mock-live-region" class="sr-only" aria-live="polite"></div>
+
+  <!-- Application Header (DS-08) -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a class="brand" href="./DS-02.html">
+        <span class="brand-mark" aria-hidden="true">P36</span>
+        <span class="brand-text">
+          <span class="brand-title">Cotele Râurilor · Sibiu</span>
+          <span class="brand-subtitle">Râul Cibin &amp; Bazinul Olt (INHGA / ABA Olt)</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navigare principală">
+        <a class="nav-link" href="./DS-02.html" aria-current="page">Situație stații</a>
+        <a class="nav-link" href="./DS-04.html">Localități</a>
+        <a class="nav-link" href="#calitate-date">Calitate date</a>
+        <a class="nav-link" href="#alerte">Alerte</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle="cycle" aria-pressed="false">
+          Temă: Luminos
+        </button>
+        <a class="btn btn-primary btn-sm" href="#login">Autentificare</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container stack-lg">
+    <!-- Placeholder Transparency Banner -->
+    <div class="mock-notice" role="note">
+      <div>
+        <span class="mock-notice-tag">MOCK PREVIEW</span>
+        <span>
+          Datele hidrologice, cotele (cm) și pragurile CA/CI/CP afișate mai jos sunt
+          <strong>valori demonstrative (placeholder)</strong> până la completarea <code>DATA.md</code>
+          din buletinele oficiale reale <code>apeolt.ro</code> și <code>hidro.ro</code>.
+        </span>
+      </div>
+      <span class="muted">Ecran DS-02 · Roluri: vizitator, abonat, admin</span>
+    </div>
+
+    <!-- ====================================================================
+         STATE 1: SUCCESS (Default populated hydrological dashboard)
+         ==================================================================== -->
+    <div class="stack-lg" data-state-panel="success">
+      <div class="page-header">
+        <div class="page-header-copy">
+          <p class="eyebrow">Bazinul Hidrografic Olt · Județul Sibiu · Râul Cibin și afluenți</p>
+          <h1>Situație hidrologică și hartă stații</h1>
+          <p class="lead">
+            Monitorizare publică a cotelor apelor față de pragurile oficiale CA / CI / CP și a tendințelor pe 6, 12 și 24 de ore.
+          </p>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-primary" href="./DS-04.html">Verifică localitatea ta</a>
+          <a class="btn btn-secondary" href="#alerte">Abonează-te la alerte</a>
+        </div>
+      </div>
+
+      <!-- Official Hydrological Warning Banner (DS-09) -->
+      <section class="warning-banner warning-banner--inundatie" aria-labelledby="official-warning-heading">
+        <div class="warning-banner-header">
+          <h2 id="official-warning-heading" class="warning-banner-title">
+            <span aria-hidden="true">◆</span>
+            <span>Avertizare hidrologică oficială · Cod Portocaliu &amp; Cod Galben (MOCK PREVIEW)</span>
+          </h2>
+          <span class="warning-banner-meta tabular">Valabil: 10.12.2026, 12:00 – 11.12.2026, 18:00</span>
+        </div>
+        <p class="warning-banner-body">
+          Scurgeri importante pe versanți, torenți și pâraie, creșteri de debite și niveluri pe Râul Cibin și afluenții din județul Sibiu, cu posibile depășiri ale Cotelor de Atenție (CA) și Cotelor de Inundație (CI).
+        </p>
+        <div class="warning-banner-footer">
+          <span><strong>Sursă:</strong> INHGA (hidro.ro) &amp; ABA Olt (apeolt.ro) · MOCK PREVIEW</span>
+          <span><strong>Zone vizate:</strong> Bazin Cibin (Gura Râului, Orlat, Sibiu, Tălmaciu)</span>
+        </div>
+      </section>
+
+      <!-- KPI Summary Strip -->
+      <section aria-label="Rezumat stații monitorizate">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Stații monitorizate</span>
+            <span class="kpi-value tabular">6</span>
+            <span class="kpi-sub">5 pe Râul Cibin · 1 afluent vecin (MOCK)</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Stații în atenție / alertă</span>
+            <span class="kpi-value tabular">3</span>
+            <span class="kpi-sub">1 Cod Galben · 1 Portocaliu · 1 Roșu (MOCK)</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Stații fără date recente</span>
+            <span class="kpi-value tabular">1</span>
+            <span class="kpi-sub">Ultima citire &gt; 24h (verifică Calitate Date)</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Ultima actualizare</span>
+            <span class="kpi-value tabular">16:00</span>
+            <span class="kpi-sub">10.12.2026 · ABA Olt / INHGA (MOCK)</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Interactive Hydrographic Map + Selected Station Detail -->
+      <section class="card" aria-labelledby="map-section-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="map-section-heading">Hartă stații hidrometrice — Râul Cibin (Sibiu)</h2>
+            <p class="muted">Selectează o stație de pe hartă (cu mouse-ul sau tasta Tab + Enter) pentru detalii rapide.</p>
+          </div>
+          <span class="status-badge status-badge--atentie">
+            <span aria-hidden="true">▲</span>
+            <span>3 stații peste CA · MOCK</span>
+          </span>
+        </div>
+
+        <div class="map-layout">
+          <div>
+            <div class="basin-map-canvas" role="region" aria-label="Hartă schematică a stațiilor de pe Râul Cibin">
+              <svg class="basin-map-svg" viewBox="0 0 800 450" aria-hidden="true">
+                <!-- Elevation / basin contours -->
+                <path class="map-contour-line" d="M 40 390 Q 220 260 420 210 T 760 120"></path>
+                <path class="map-contour-line" d="M 40 120 Q 260 110 460 150 T 760 280"></path>
+                <!-- Tributary: Hârtibaciu -->
+                <path class="map-river-tributary" d="M 650 65 Q 610 130 580 230 L 575 262"></path>
+                <!-- Tributary: Sadu -->
+                <path class="map-river-tributary" d="M 450 420 Q 540 375 660 352"></path>
+                <!-- Main River: Râul Cibin (Amonte Gura Râului -> Aval Tălmaciu / Olt) -->
+                <path class="map-river-main" d="M 70 355 Q 160 315 270 252 T 450 198 T 575 262 T 680 355 L 755 395"></path>
+                <!-- Labels -->
+                <text class="map-svg-flow" x="78" y="388">Amonte (Munții Cindrel) ↗</text>
+                <text class="map-svg-label" x="340" y="176">Râul Cibin</text>
+                <text class="map-svg-label" x="625" y="138">Râul Hârtibaciu</text>
+                <text class="map-svg-flow" x="612" y="422">↘ Confluență Olt (Aval)</text>
+              </svg>
+
+              <!-- Keyboard-accessible station pins (>= 44px touch targets) -->
+              <button
+                type="button"
+                class="map-pin map-pin--normal pin-gura-raului"
+                data-station-pin="gura-raului"
+                data-name="Gura Râului [MOCK]"
+                data-river="Râul Cibin · Amonte"
+                data-level="84 cm"
+                data-status="normal"
+                data-status-label="● Normal (sub CA)"
+                data-ca="140 cm"
+                data-ci="200 cm"
+                data-cp="260 cm"
+                data-trend="6h: +2 cm · 12h: +4 cm · 24h: -3 cm"
+                data-updated="10.12.2026, 16:00 (MOCK)"
+                aria-pressed="false"
+                aria-label="Stația Gura Râului, 84 cm, stare normală"
+              >
+                <span aria-hidden="true">●</span>
+                <span>Gura Râului · 84</span>
+              </button>
+
+              <button
+                type="button"
+                class="map-pin map-pin--atentie pin-orlat"
+                data-station-pin="orlat"
+                data-name="Orlat [MOCK]"
+                data-river="Râul Cibin · Sector mijlociu"
+                data-level="162 cm"
+                data-status="atentie"
+                data-status-label="▲ Atenție (CA · Cod Galben)"
+                data-ca="150 cm"
+                data-ci="210 cm"
+                data-cp="280 cm"
+                data-trend="6h: +14 cm · 12h: +25 cm · 24h: +31 cm"
+                data-updated="10.12.2026, 16:00 (MOCK)"
+                aria-pressed="false"
+                aria-label="Stația Orlat, 162 cm, stare Atenție Cod Galben"
+              >
+                <span aria-hidden="true">▲</span>
+                <span>Orlat · 162</span>
+              </button>
+
+              <button
+                type="button"
+                class="map-pin map-pin--inundatie pin-sibiu"
+                data-station-pin="sibiu"
+                data-name="Sibiu — Râul Cibin [MOCK]"
+                data-river="Râul Cibin · Municipiul Sibiu"
+                data-level="234 cm"
+                data-status="inundatie"
+                data-status-label="◆ Inundație (CI · Cod Portocaliu)"
+                data-ca="150 cm"
+                data-ci="220 cm"
+                data-cp="300 cm"
+                data-trend="6h: +26 cm · 12h: +48 cm · 24h: +62 cm (Creștere rapidă)"
+                data-updated="10.12.2026, 16:00 (MOCK)"
+                aria-pressed="true"
+                aria-label="Stația Sibiu pe Râul Cibin, 234 cm, stare Inundație Cod Portocaliu"
+              >
+                <span aria-hidden="true">◆</span>
+                <span>Sibiu · 234</span>
+              </button>
+
+              <button
+                type="button"
+                class="map-pin map-pin--pericol pin-mohu"
+                data-station-pin="mohu"
+                data-name="Mohu (Aval Sibiu) [MOCK]"
+                data-river="Râul Cibin · Confluență Hârtibaciu"
+                data-level="312 cm"
+                data-status="pericol"
+                data-status-label="■ Pericol (CP · Cod Roșu)"
+                data-ca="180 cm"
+                data-ci="250 cm"
+                data-cp="310 cm"
+                data-trend="6h: +34 cm · 12h: +61 cm · 24h: +88 cm (Creștere rapidă)"
+                data-updated="10.12.2026, 15:45 (MOCK)"
+                aria-pressed="false"
+                aria-label="Stația Mohu, 312 cm, stare Pericol Cod Roșu"
+              >
+                <span aria-hidden="true">■</span>
+                <span>Mohu · 312</span>
+              </button>
+
+              <button
+                type="button"
+                class="map-pin map-pin--normal pin-talmaciu"
+                data-station-pin="talmaciu"
+                data-name="Tălmaciu [MOCK]"
+                data-river="Râul Cibin · Aval spre Olt"
+                data-level="138 cm"
+                data-status="normal"
+                data-status-label="● Normal (sub CA)"
+                data-ca="170 cm"
+                data-ci="240 cm"
+                data-cp="320 cm"
+                data-trend="6h: +6 cm · 12h: +9 cm · 24h: +12 cm"
+                data-updated="10.12.2026, 16:00 (MOCK)"
+                aria-pressed="false"
+                aria-label="Stația Tălmaciu, 138 cm, stare normală"
+              >
+                <span aria-hidden="true">●</span>
+                <span>Tălmaciu · 138</span>
+              </button>
+
+              <button
+                type="button"
+                class="map-pin map-pin--stale pin-hartibaciu"
+                data-station-pin="hartibaciu"
+                data-name="Cornățel — Hârtibaciu [MOCK]"
+                data-river="Râul Hârtibaciu · Afluent Cibin"
+                data-level="— (fără date)"
+                data-status="stale"
+                data-status-label="○ Fără date recente"
+                data-ca="160 cm"
+                data-ci="230 cm"
+                data-cp="290 cm"
+                data-trend="Indisponibil (ultimele 38 ore fără citire)"
+                data-updated="08.12.2026, 22:00 · Întârziere 38h (MOCK)"
+                aria-pressed="false"
+                aria-label="Stația Cornățel Hârtibaciu, fără date recente"
+              >
+                <span aria-hidden="true">○</span>
+                <span>Hârtibaciu · —</span>
+              </button>
+            </div>
+            <div class="map-caption">
+              <span>Hartă schematică · Poziții orientative (în producție: hartă interactivă cu coordonate reale din DATA.md)</span>
+              <span>Cote exprimate în centimetri (cm) față de „0” miră</span>
+            </div>
+          </div>
+
+          <!-- Selected station quick readout -->
+          <aside class="selected-station-panel" aria-label="Detalii stație selectată">
+            <div class="stack-sm">
+              <span class="eyebrow">Stație selectată pe hartă</span>
+              <h3 id="selected-station-name">Sibiu — Râul Cibin [MOCK]</h3>
+              <p id="selected-station-river" class="muted">Râul Cibin · Municipiul Sibiu</p>
+              <div>
+                <span id="selected-station-status" class="status-badge status-badge--inundatie">
+                  ◆ Inundație (CI · Cod Portocaliu)
+                </span>
+              </div>
+              <div class="hero-level-block">
+                <span id="selected-station-level" class="hero-level-number tabular">234 cm</span>
+                <span class="muted">cotă curentă</span>
+              </div>
+              <div class="threshold-row">
+                <div class="threshold-box threshold-box--ca">
+                  <span class="threshold-box-label">CA · Galben</span>
+                  <span id="selected-station-ca" class="threshold-box-val tabular">150 cm</span>
+                </div>
+                <div class="threshold-box threshold-box--ci">
+                  <span class="threshold-box-label">CI · Portocaliu</span>
+                  <span id="selected-station-ci" class="threshold-box-val tabular">220 cm</span>
+                </div>
+                <div class="threshold-box threshold-box--cp">
+                  <span class="threshold-box-label">CP · Roșu</span>
+                  <span id="selected-station-cp" class="threshold-box-val tabular">300 cm</span>
+                </div>
+              </div>
+              <p class="muted">
+                <strong>Tendință:</strong> <span id="selected-station-trend" class="tabular">6h: +26 cm · 12h: +48 cm · 24h: +62 cm (Creștere rapidă)</span>
+              </p>
+              <p class="muted">
+                <strong>Ultima actualizare:</strong> <span id="selected-station-updated" class="tabular">10.12.2026, 16:00 (MOCK)</span>
+              </p>
+            </div>
+            <div class="state-actions">
+              <a class="btn btn-primary btn-sm" href="./DS-04.html">Pagină localitate Sibiu</a>
+              <a class="btn btn-secondary btn-sm" href="#detaliu-statie">Grafic 7 / 30 / 90 zile</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Threshold Legend (DS-12) -->
+      <section class="legend-bar" aria-labelledby="legend-heading">
+        <h2 id="legend-heading" class="legend-title">Legenda pragurilor oficiale INHGA / ABA Olt</h2>
+        <ul class="legend-items">
+          <li class="legend-item">
+            <span class="status-badge status-badge--normal"><span aria-hidden="true">●</span> Normal</span>
+            <span class="muted">Sub Cota de Atenție (CA)</span>
+          </li>
+          <li class="legend-item">
+            <span class="status-badge status-badge--atentie"><span aria-hidden="true">▲</span> Atenție · CA</span>
+            <span class="muted">Cod Galben — monitorizare sporită</span>
+          </li>
+          <li class="legend-item">
+            <span class="status-badge status-badge--inundatie"><span aria-hidden="true">◆</span> Inundație · CI</span>
+            <span class="muted">Cod Portocaliu — risc revărsare</span>
+          </li>
+          <li class="legend-item">
+            <span class="status-badge status-badge--pericol"><span aria-hidden="true">■</span> Pericol · CP</span>
+            <span class="muted">Cod Roșu — pericol major</span>
+          </li>
+          <li class="legend-item">
+            <span class="status-badge status-badge--stale"><span aria-hidden="true">○</span> Fără date</span>
+            <span class="muted">Fără citiri recente (&gt; 24h)</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Stations Table (Desktop >= 900px) & Cards (Mobile < 900px) -->
+      <section class="stack-md" aria-labelledby="stations-list-heading">
+        <div class="filter-bar">
+          <div>
+            <h2 id="stations-list-heading">Situația pe stații hidrometrice (MOCK PREVIEW)</h2>
+            <p class="muted">Structură inspirată din buletinele ABA Olt și INHGA, adaptată pentru mobil și desktop.</p>
+          </div>
+          <div class="filter-chips" role="group" aria-label="Filtrează stațiile după stare">
+            <button type="button" class="filter-chip" data-filter-status="all" aria-pressed="true">Toate (6)</button>
+            <button type="button" class="filter-chip" data-filter-status="alert" aria-pressed="false">În alertă (3)</button>
+            <button type="button" class="filter-chip" data-filter-status="normal" aria-pressed="false">Normal (2)</button>
+            <button type="button" class="filter-chip" data-filter-status="stale" aria-pressed="false">Fără date (1)</button>
+          </div>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="station-table-wrap">
+          <table class="hydro-table">
+            <caption class="sr-only">Tabel cu cotele curente, pragurile CA/CI/CP, starea și tendința stațiilor hidrometrice din județul Sibiu (date demonstrative MOCK PREVIEW)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Stație / Râu</th>
+                <th scope="col">Cotă curentă</th>
+                <th scope="col">Praguri CA / CI / CP</th>
+                <th scope="col">Stare</th>
+                <th scope="col">Tendință 6h / 12h / 24h</th>
+                <th scope="col">Ultima actualizare</th>
+                <th scope="col">Acțiuni</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-station-row="mohu" data-item-status="pericol">
+                <td>
+                  <div class="station-name-cell">
+                    <span class="station-name-primary">Mohu (Aval Sibiu) [MOCK]</span>
+                    <span class="station-river-sub">Râul Cibin · Confluență Hârtibaciu</span>
+                  </div>
+                </td>
+                <td><span class="level-readout tabular">312 cm</span></td>
+                <td><span class="thresholds-inline tabular">180 / 250 / 310 cm</span></td>
+                <td>
+                  <span class="status-badge status-badge--pericol"><span aria-hidden="true">■</span> Pericol · CP</span>
+                </td>
+                <td>
+                  <div class="trend-list">
+                    <span class="trend-chip trend-chip--up tabular">6h ↗ +34</span>
+                    <span class="trend-chip trend-chip--up tabular">12h ↗ +61</span>
+                    <span class="trend-chip trend-chip--up tabular">24h ↗ +88</span>
+                    <span class="rapid-rise-tag">Creștere rapidă</span>
+                  </div>
+                </td>
+                <td><span class="tabular muted">10.12 · 15:45</span></td>
+                <td><a class="btn btn-secondary btn-sm" href="./DS-04.html">Localitate</a></td>
+              </tr>
+
+              <tr class="is-selected" data-station-row="sibiu" data-item-status="inundatie">
+                <td>
+                  <div class="station-name-cell">
+                    <span class="station-name-primary">Sibiu — Râul Cibin [MOCK]</span>
+                    <span class="station-river-sub">Râul Cibin · Municipiul Sibiu</span>
+                  </div>
+                </td>
+                <td><span class="level-readout tabular">234 cm</span></td>
+                <td><span class="thresholds-inline tabular">150 / 220 / 300 cm</span></td>
+                <td>
+                  <span class="status-badge status-badge--inundatie"><span aria-hidden="true">◆</span> Inundație · CI</span>
+                </td>
+                <td>
+                  <div class="trend-list">
+                    <span class="trend-chip trend-chip--up tabular">6h ↗ +26</span>
+                    <span class="trend-chip trend-chip--up tabular">12h ↗ +48</span>
+                    <span class="trend-chip trend-chip--up tabular">24h ↗ +62</span>
+                    <span class="rapid-rise-tag">Creștere rapidă</span>
+                  </div>
+                </td>
+                <td><span class="tabular muted">10.12 · 16:00</span></td>
+                <td><a class="btn btn-primary btn-sm" href="./DS-04.html">Localitate</a></td>
+              </tr>
+
+              <tr data-station-row="orlat" data-item-status="atentie">
+                <td>
+                  <div class="station-name-cell">
+                    <span class="station-name-primary">Orlat [MOCK]</span>
+                    <span class="station-river-sub">Râul Cibin · Sector mijlociu</span>
+                  </div>
+                </td>
+                <td><span class="level-readout tabular">162 cm</span></td>
+                <td><span class="thresholds-inline tabular">150 / 210 / 280 cm</span></td>
+                <td>
+                  <span class="status-badge status-badge--atentie"><span aria-hidden="true">▲</span> Atenție · CA</span>
+                </td>
+                <td>
+                  <div class="trend-list">
+                    <span class="trend-chip trend-chip--up tabular">6h ↗ +14</span>
+                    <span class="trend-chip trend-chip--up tabular">12h ↗ +25</span>
+                    <span class="trend-chip trend-chip--up tabular">24h ↗ +31</span>
+                  </div>
+                </td>
+                <td><span class="tabular muted">10.12 · 16:00</span></td>
+                <td><a class="btn btn-secondary btn-sm" href="./DS-04.html">Localitate</a></td>
+              </tr>
+
+              <tr data-station-row="talmaciu" data-item-status="normal">
+                <td>
+                  <div class="station-name-cell">
+                    <span class="station-name-primary">Tălmaciu [MOCK]</span>
+                    <span class="station-river-sub">Râul Cibin · Aval spre Olt</span>
+                  </div>
+                </td>
+                <td><span class="level-readout tabular">138 cm</span></td>
+                <td><span class="thresholds-inline tabular">170 / 240 / 320 cm</span></td>
+                <td>
+                  <span class="status-badge status-badge--normal"><span aria-hidden="true">●</span> Normal</span>
+                </td>
+                <td>
+                  <div class="trend-list">
+                    <span class="trend-chip trend-chip--up tabular">6h ↗ +6</span>
+                    <span class="trend-chip trend-chip--up tabular">12h ↗ +9</span>
+                    <span class="trend-chip trend-chip--up tabular">24h ↗ +12</span>
+                  </div>
+                </td>
+                <td><span class="tabular muted">10.12 · 16:00</span></td>
+                <td><a class="btn btn-secondary btn-sm" href="./DS-04.html">Localitate</a></td>
+              </tr>
+
+              <tr data-station-row="gura-raului" data-item-status="normal">
+                <td>
+                  <div class="station-name-cell">
+                    <span class="station-name-primary">Gura Râului [MOCK]</span>
+                    <span class="station-river-sub">Râul Cibin · Amonte</span>
+                  </div>
+                </td>
+                <td><span class="level-readout tabular">84 cm</span></td>
+                <td><span class="thresholds-inline tabular">140 / 200 / 260 cm</span></td>
+                <td>
+                  <span class="status-badge status-badge--normal"><span aria-hidden="true">●</span> Normal</span>
+                </td>
+                <td>
+                  <div class="trend-list">
+                    <span class="trend-chip trend-chip--steady tabular">6h → +2</span>
+                    <span class="trend-chip trend-chip--steady tabular">12h → +4</span>
+                    <span class="trend-chip trend-chip--down tabular">24h ↘ -3</span>
+                  </div>
+                </td>
+                <td><span class="tabular muted">10.12 · 16:00</span></td>
+                <td><a class="btn btn-secondary btn-sm" href="./DS-04.html">Localitate</a></td>
+              </tr>
+
+              <tr data-station-row="hartibaciu" data-item-status="stale">
+                <td>
+                  <div class="station-name-cell">
+                    <span class="station-name-primary">Cornățel — Hârtibaciu [MOCK]</span>
+                    <span class="station-river-sub">Râul Hârtibaciu · Afluent Cibin</span>
+                  </div>
+                </td>
+                <td><span class="level-readout tabular">— cm</span></td>
+                <td><span class="thresholds-inline tabular">160 / 230 / 290 cm</span></td>
+                <td>
+                  <span class="status-badge status-badge--stale"><span aria-hidden="true">○</span> Fără date</span>
+                </td>
+                <td>
+                  <span class="muted">Lipsă citiri de 38 ore</span>
+                </td>
+                <td><span class="tabular muted">08.12 · 22:00</span></td>
+                <td><a class="btn btn-secondary btn-sm" href="#calitate-date">Calitate date</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Station Cards (< 900px, zero horizontal scroll) -->
+        <div class="station-cards" aria-label="Listă mobilă stații hidrometrice">
+          <article class="station-card station-card--pericol" data-item-status="pericol">
+            <div class="station-card-top">
+              <div>
+                <h3>Mohu (Aval Sibiu) [MOCK]</h3>
+                <p class="muted">Râul Cibin · Confluență Hârtibaciu</p>
+              </div>
+              <span class="status-badge status-badge--pericol"><span aria-hidden="true">■</span> Pericol · CP</span>
+            </div>
+            <div class="station-card-metrics">
+              <div>
+                <span class="metric-label">Cotă curentă</span>
+                <span class="metric-value tabular">312 cm</span>
+              </div>
+              <div>
+                <span class="metric-label">CA / CI / CP</span>
+                <span class="metric-value tabular">180 / 250 / 310</span>
+              </div>
+            </div>
+            <div class="trend-list">
+              <span class="trend-chip trend-chip--up tabular">6h ↗ +34 cm</span>
+              <span class="trend-chip trend-chip--up tabular">12h ↗ +61 cm</span>
+              <span class="trend-chip trend-chip--up tabular">24h ↗ +88 cm</span>
+              <span class="rapid-rise-tag">Creștere rapidă</span>
+            </div>
+            <div class="station-card-top">
+              <span class="muted tabular">Actualizat: 10.12.2026, 15:45</span>
+              <a class="btn btn-secondary btn-sm" href="./DS-04.html">Pagină localitate</a>
+            </div>
+          </article>
+
+          <article class="station-card station-card--inundatie" data-item-status="inundatie">
+            <div class="station-card-top">
+              <div>
+                <h3>Sibiu — Râul Cibin [MOCK]</h3>
+                <p class="muted">Râul Cibin · Municipiul Sibiu</p>
+              </div>
+              <span class="status-badge status-badge--inundatie"><span aria-hidden="true">◆</span> Inundație · CI</span>
+            </div>
+            <div class="station-card-metrics">
+              <div>
+                <span class="metric-label">Cotă curentă</span>
+                <span class="metric-value tabular">234 cm</span>
+              </div>
+              <div>
+                <span class="metric-label">CA / CI / CP</span>
+                <span class="metric-value tabular">150 / 220 / 300</span>
+              </div>
+            </div>
+            <div class="trend-list">
+              <span class="trend-chip trend-chip--up tabular">6h ↗ +26 cm</span>
+              <span class="trend-chip trend-chip--up tabular">12h ↗ +48 cm</span>
+              <span class="trend-chip trend-chip--up tabular">24h ↗ +62 cm</span>
+              <span class="rapid-rise-tag">Creștere rapidă</span>
+            </div>
+            <div class="station-card-top">
+              <span class="muted tabular">Actualizat: 10.12.2026, 16:00</span>
+              <a class="btn btn-primary btn-sm" href="./DS-04.html">Pagină localitate</a>
+            </div>
+          </article>
+
+          <article class="station-card station-card--atentie" data-item-status="atentie">
+            <div class="station-card-top">
+              <div>
+                <h3>Orlat [MOCK]</h3>
+                <p class="muted">Râul Cibin · Sector mijlociu</p>
+              </div>
+              <span class="status-badge status-badge--atentie"><span aria-hidden="true">▲</span> Atenție · CA</span>
+            </div>
+            <div class="station-card-metrics">
+              <div>
+                <span class="metric-label">Cotă curentă</span>
+                <span class="metric-value tabular">162 cm</span>
+              </div>
+              <div>
+                <span class="metric-label">CA / CI / CP</span>
+                <span class="metric-value tabular">150 / 210 / 280</span>
+              </div>
+            </div>
+            <div class="trend-list">
+              <span class="trend-chip trend-chip--up tabular">6h ↗ +14 cm</span>
+              <span class="trend-chip trend-chip--up tabular">12h ↗ +25 cm</span>
+              <span class="trend-chip trend-chip--up tabular">24h ↗ +31 cm</span>
+            </div>
+            <div class="station-card-top">
+              <span class="muted tabular">Actualizat: 10.12.2026, 16:00</span>
+              <a class="btn btn-secondary btn-sm" href="./DS-04.html">Pagină localitate</a>
+            </div>
+          </article>
+
+          <article class="station-card station-card--normal" data-item-status="normal">
+            <div class="station-card-top">
+              <div>
+                <h3>Tălmaciu [MOCK]</h3>
+                <p class="muted">Râul Cibin · Aval spre Olt</p>
+              </div>
+              <span class="status-badge status-badge--normal"><span aria-hidden="true">●</span> Normal</span>
+            </div>
+            <div class="station-card-metrics">
+              <div>
+                <span class="metric-label">Cotă curentă</span>
+                <span class="metric-value tabular">138 cm</span>
+              </div>
+              <div>
+                <span class="metric-label">CA / CI / CP</span>
+                <span class="metric-value tabular">170 / 240 / 320</span>
+              </div>
+            </div>
+            <div class="trend-list">
+              <span class="trend-chip trend-chip--up tabular">6h ↗ +6 cm</span>
+              <span class="trend-chip trend-chip--up tabular">12h ↗ +9 cm</span>
+              <span class="trend-chip trend-chip--up tabular">24h ↗ +12 cm</span>
+            </div>
+            <div class="station-card-top">
+              <span class="muted tabular">Actualizat: 10.12.2026, 16:00</span>
+              <a class="btn btn-secondary btn-sm" href="./DS-04.html">Pagină localitate</a>
+            </div>
+          </article>
+
+          <article class="station-card station-card--normal" data-item-status="normal">
+            <div class="station-card-top">
+              <div>
+                <h3>Gura Râului [MOCK]</h3>
+                <p class="muted">Râul Cibin · Amonte</p>
+              </div>
+              <span class="status-badge status-badge--normal"><span aria-hidden="true">●</span> Normal</span>
+            </div>
+            <div class="station-card-metrics">
+              <div>
+                <span class="metric-label">Cotă curentă</span>
+                <span class="metric-value tabular">84 cm</span>
+              </div>
+              <div>
+                <span class="metric-label">CA / CI / CP</span>
+                <span class="metric-value tabular">140 / 200 / 260</span>
+              </div>
+            </div>
+            <div class="trend-list">
+              <span class="trend-chip trend-chip--steady tabular">6h → +2 cm</span>
+              <span class="trend-chip trend-chip--steady tabular">12h → +4 cm</span>
+              <span class="trend-chip trend-chip--down tabular">24h ↘ -3 cm</span>
+            </div>
+            <div class="station-card-top">
+              <span class="muted tabular">Actualizat: 10.12.2026, 16:00</span>
+              <a class="btn btn-secondary btn-sm" href="./DS-04.html">Pagină localitate</a>
+            </div>
+          </article>
+
+          <article class="station-card station-card--stale" data-item-status="stale">
+            <div class="station-card-top">
+              <div>
+                <h3>Cornățel — Hârtibaciu [MOCK]</h3>
+                <p class="muted">Râul Hârtibaciu · Afluent Cibin</p>
+              </div>
+              <span class="status-badge status-badge--stale"><span aria-hidden="true">○</span> Fără date</span>
+            </div>
+            <div class="station-card-metrics">
+              <div>
+                <span class="metric-label">Cotă curentă</span>
+                <span class="metric-value tabular">— cm</span>
+              </div>
+              <div>
+                <span class="metric-label">CA / CI / CP</span>
+                <span class="metric-value tabular">160 / 230 / 290</span>
+              </div>
+            </div>
+            <p class="muted">Nicio citire recepționată de 38 de ore (ultima: 08.12.2026, 22:00).</p>
+            <div class="station-card-top">
+              <span class="muted">Sursă în verificare</span>
+              <a class="btn btn-secondary btn-sm" href="#calitate-date">Calitate date</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         STATE 2: LOADING (Skeleton preserving final layout)
+         ==================================================================== -->
+    <section class="stack-lg" data-state-panel="loading" hidden aria-label="Se încarcă situația hidrologică" aria-busy="true">
+      <div class="stack-sm">
+        <div class="skeleton-block skeleton-line-sm"></div>
+        <div class="skeleton-block skeleton-line-md"></div>
+      </div>
+      <div class="skeleton-block skeleton-banner"></div>
+      <div class="kpi-grid">
+        <div class="card stack-sm">
+          <div class="skeleton-block skeleton-line-sm"></div>
+          <div class="skeleton-block skeleton-line-lg"></div>
+        </div>
+        <div class="card stack-sm">
+          <div class="skeleton-block skeleton-line-sm"></div>
+          <div class="skeleton-block skeleton-line-lg"></div>
+        </div>
+        <div class="card stack-sm">
+          <div class="skeleton-block skeleton-line-sm"></div>
+          <div class="skeleton-block skeleton-line-lg"></div>
+        </div>
+        <div class="card stack-sm">
+          <div class="skeleton-block skeleton-line-sm"></div>
+          <div class="skeleton-block skeleton-line-lg"></div>
+        </div>
+      </div>
+      <div class="card stack-md">
+        <div class="skeleton-block skeleton-line-md"></div>
+        <div class="skeleton-block skeleton-map"></div>
+      </div>
+      <div class="card stack-sm">
+        <div class="skeleton-block skeleton-row"></div>
+        <div class="skeleton-block skeleton-row"></div>
+        <div class="skeleton-block skeleton-row"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STATE 3: EMPTY (No ingested station readings yet)
+         ==================================================================== -->
+    <section class="state-panel" data-state-panel="empty" hidden aria-labelledby="empty-heading-ds02">
+      <span class="status-badge status-badge--stale"><span aria-hidden="true">○</span> Nicio citire disponibilă</span>
+      <h2 id="empty-heading-ds02">Nu există încă citiri hidrologice importate</h2>
+      <p class="lead">
+        Aici vor apărea harta stațiilor de pe Râul Cibin și tabelul cu cotele zilnice comparate cu pragurile oficiale CA / CI / CP, imediat după prima rulare a ingestiei din sursele INHGA (hidro.ro) și ABA Olt (apeolt.ro).
+      </p>
+      <div class="state-actions">
+        <button type="button" class="btn btn-primary" data-reset-success>Înapoi la exemplul populat</button>
+        <a class="btn btn-secondary" href="#calitate-date">Verifică pagina Calitate Date</a>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STATE 4: ERROR (Source or server failure in plain language)
+         ==================================================================== -->
+    <section class="state-panel state-panel--error" data-state-panel="error" hidden role="alert" aria-labelledby="error-heading-ds02">
+      <span class="status-badge status-badge--pericol"><span aria-hidden="true">■</span> Eroare la încărcare</span>
+      <h2 id="error-heading-ds02">Nu am putut încărca situația hidrologică curentă</h2>
+      <p>
+        Conexiunea către serverul de date a eșuat temporar, iar cotele și avertizările oficiale nu au putut fi actualizate. Dacă te afli într-o zonă cu risc de inundații, verifică direct buletinele oficiale INHGA (hidro.ro) sau apelează 112 în caz de urgență.
+      </p>
+      <div class="state-actions">
+        <button type="button" class="btn btn-primary" data-reset-success>Reîncearcă încărcarea</button>
+        <a class="btn btn-secondary" href="#calitate-date">Starea surselor de date</a>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STATE 5: LONG TEXT (Stress-test wrapping & no horizontal overflow)
+         ==================================================================== -->
+    <div class="stack-lg" data-state-panel="long" hidden>
+      <section class="warning-banner warning-banner--pericol" aria-labelledby="long-warning-heading">
+        <div class="warning-banner-header">
+          <h2 id="long-warning-heading" class="warning-banner-title wrap-text">
+            <span aria-hidden="true">■</span>
+            <span>Avertizare hidrologică oficială Cod Roșu — Fenomene imediate de viituri rapide și depășiri semnificative ale Cotelor de Pericol pe Bazinul Hidrografic Cibin-Hârtibaciu-Sadu (MOCK PREVIEW TEXT LUNG)</span>
+          </h2>
+          <span class="warning-banner-meta tabular">Valabil: 10.12.2026, 09:30 – 12.12.2026, 23:59 EET</span>
+        </div>
+        <p class="warning-banner-body wrap-text">
+          Ca urmare a precipitațiilor abundente înregistrate în ultimele 24 de ore în Munții Cindrel și zona depresionară a Sibiului, combinate cu topirea accelerată a stratului de zăpadă, se pot produce scurgeri importante pe versanți, torenți și pâraie și creșteri rapide de debite pe Râul Cibin și afluenții săi (Râul Negru, Pârâul Rusciori, Râul Trinkbach, Râul Seviș, Râul Hârtibaciu și Râul Sadu).
+        </p>
+      </section>
+
+      <div class="card stack-md">
+        <h2 class="wrap-text">Test rezistență text lung — tabel și carduri fără scroll orizontal</h2>
+        <p class="muted wrap-text">
+          Verificare a regulii din DESIGN.md: textele lungi se împart pe mai multe rânduri fără a rupe layout-ul pe ecrane de 360px sau desktop.
+        </p>
+
+        <div class="station-cards">
+          <article class="station-card station-card--pericol">
+            <div class="station-card-top">
+              <div class="wrap-text">
+                <h3 class="wrap-text">Stația Hidrometrică Automată Sibiu — Podul Neculce / Confluența cu Pârâul Trinkbach și Cartierul Turnișor [MOCK PREVIEW]</h3>
+                <p class="muted wrap-text">Bazinul Hidrografic Olt · Subbazinul Râul Cibin · Administrare ABA Olt / Sistemul de Gospodărire a Apelor Sibiu</p>
+              </div>
+              <span class="status-badge status-badge--pericol"><span aria-hidden="true">■</span> Pericol · CP</span>
+            </div>
+            <div class="station-card-metrics">
+              <div>
+                <span class="metric-label">Cotă curentă măsurată</span>
+                <span class="metric-value tabular">348 cm</span>
+              </div>
+              <div>
+                <span class="metric-label">CA / CI / CP (cm)</span>
+                <span class="metric-value tabular">150 / 220 / 300</span>
+              </div>
+            </div>
+            <div class="trend-list">
+              <span class="trend-chip trend-chip--up tabular">6h ↗ +42 cm</span>
+              <span class="trend-chip trend-chip--up tabular">12h ↗ +79 cm</span>
+              <span class="trend-chip trend-chip--up tabular">24h ↗ +114 cm</span>
+              <span class="rapid-rise-tag">Creștere rapidă confirmată</span>
+            </div>
+            <p class="muted wrap-text">
+              Observație parser: citire validată din buletinul oficial ABA Olt cu marcaj temporal complet 2026-12-10T16:00:00+02:00 și verificare histereză activă.
+            </p>
+          </article>
+        </div>
+
+        <div class="station-table-wrap">
+          <table class="hydro-table">
+            <thead>
+              <tr>
+                <th scope="col">Stație / Râu</th>
+                <th scope="col">Cotă curentă</th>
+                <th scope="col">CA / CI / CP</th>
+                <th scope="col">Stare</th>
+                <th scope="col">Tendință</th>
+                <th scope="col">Actualizare</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="wrap-text">
+                  <div class="station-name-cell">
+                    <span class="station-name-primary wrap-text">Stația Hidrometrică Automată Sibiu — Podul Neculce / Confluența cu Pârâul Trinkbach [MOCK PREVIEW]</span>
+                    <span class="station-river-sub wrap-text">Bazinul Hidrografic Olt · Subbazinul Râul Cibin · SGA Sibiu / ABA Olt</span>
+                  </div>
+                </td>
+                <td><span class="level-readout tabular">348 cm</span></td>
+                <td><span class="thresholds-inline tabular">150 / 220 / 300 cm</span></td>
+                <td><span class="status-badge status-badge--pericol"><span aria-hidden="true">■</span> Pericol · CP</span></td>
+                <td>
+                  <div class="trend-list">
+                    <span class="trend-chip trend-chip--up tabular">6h ↗ +42</span>
+                    <span class="trend-chip trend-chip--up tabular">12h ↗ +79</span>
+                    <span class="trend-chip trend-chip--up tabular">24h ↗ +114</span>
+                    <span class="rapid-rise-tag">Creștere rapidă</span>
+                  </div>
+                </td>
+                <td><span class="tabular muted">10.12.2026 · 16:00 EET</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="app-footer-inner">
+      <span>P36 · Cotele râurilor și alerte de inundații (Județul Sibiu / Râul Cibin) — Approved Mock DS-02</span>
+      <span>Surse oficiale vizate: INHGA (hidro.ro) &amp; ABA Olt (apeolt.ro) · Datele de aici sunt MOCK PREVIEW</span>
+    </div>
+  </footer>
+</body>
+</html>
