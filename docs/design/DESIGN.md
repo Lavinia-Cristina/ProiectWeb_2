@@ -98,7 +98,7 @@ them; a ticket with UI has a design subtask instead (team addon).
 ## Source
 - Design board: none yet
 - Figma: none
-- Token source in code: not created yet (pending `Q-001`)
+- Token source in code: CSS custom properties in `src/public/styles.css` (minimal Phase A+B skeleton; full token tables and `DS-` registry deferred until P36 domain screens)
 
 ## Tokens
 

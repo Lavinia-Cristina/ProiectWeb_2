@@ -81,7 +81,7 @@ Proiectul II (**P36 · Cotele râurilor și alerte de inundații** — Județul 
 hidrografic Olt): a web application for tracking river water levels and flood alerts.
 
 ## 2. Stack and commands
-Stack (`D-001`): Node.js (ESM, `>=20`, LTS 22 in Docker/CI) + Express + PostgreSQL 16.
+Stack (`D-001`): Node.js (ESM, `>=22`, LTS 22 in Docker/CI) + Express + PostgreSQL 16.
 
 ```bash
 # Ledger check

@@ -19,7 +19,7 @@
 
 ## Q-001 · What tech stack, framework, and runtime will this project use?
 - **Status:** answered
-- **Answered:** 2026-12-09 — Node.js (ESM, `>=20`, LTS 22 in Docker/CI) + Express + PostgreSQL 16 (local via Docker Compose). Recorded as `D-001`.
+- **Answered:** 2026-12-09 (aligned 2026-12-10) — Node.js (ESM, `>=22`, LTS 22 in Docker/CI) + Express + PostgreSQL 16 (local via Docker Compose). Recorded as `D-001`.
 - **Blocks:** Application layout, install/build/run/test/lint commands in AGENTS.md, and ARCHITECTURE.md.
 - **Who answers:** Project owner
 

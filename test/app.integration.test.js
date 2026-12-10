@@ -271,4 +271,68 @@ describe('Phase A+B skeleton integration (real PostgreSQL)', () => {
     assert.equal(blocked.status, 429);
     assert.ok(Number(blocked.headers.get('retry-after')) >= 1);
   });
+
+  it('sets HSTS and Secure cookie attributes in production behind an HTTPS proxy', async () => {
+    const prodApp = createApp({
+      pool,
+      config: {
+        nodeEnv: 'production',
+        isProduction: true,
+        port: 0,
+        databaseUrl: DATABASE_URL,
+        sessionSecret: TEST_SECRET,
+        baseUrl: 'https://p36.onrender.com',
+      },
+    });
+
+    const prodServer = await new Promise((resolve) => {
+      const s = prodApp.listen(0, '127.0.0.1', () => resolve(s));
+    });
+
+    try {
+      const { port } = prodServer.address();
+      const prodBaseUrl = `http://127.0.0.1:${port}`;
+
+      const health = await fetch(`${prodBaseUrl}/health`, {
+        headers: { 'x-forwarded-proto': 'https' },
+      });
+      assert.equal(health.status, 200);
+      const hsts = health.headers.get('strict-transport-security');
+      assert.ok(hsts, 'expected Strict-Transport-Security header in production');
+      assert.match(hsts, /max-age=31536000/i);
+      assert.match(hsts, /includeSubDomains/i);
+
+      const login = await fetch(`${prodBaseUrl}/api/auth/login`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-forwarded-proto': 'https',
+          'x-forwarded-for': '198.51.100.3',
+        },
+        body: JSON.stringify({ username: SUBSCRIBER.username, password: SUBSCRIBER.password }),
+      });
+      assert.equal(login.status, 200);
+      const loginCookie = login.headers.get('set-cookie');
+      assert.match(loginCookie, /p36_session=/);
+      assert.match(loginCookie, /HttpOnly/i);
+      assert.match(loginCookie, /SameSite=Lax/i);
+      assert.match(loginCookie, /;\s*Secure\b/i);
+
+      const logout = await fetch(`${prodBaseUrl}/api/auth/logout`, {
+        method: 'POST',
+        headers: {
+          'x-forwarded-proto': 'https',
+          cookie: extractCookiePair(login),
+        },
+      });
+      assert.equal(logout.status, 200);
+      const logoutCookie = logout.headers.get('set-cookie');
+      assert.match(logoutCookie, /Max-Age=0/i);
+      assert.match(logoutCookie, /;\s*Secure\b/i);
+    } finally {
+      await new Promise((resolve, reject) =>
+        prodServer.close((err) => (err ? reject(err) : resolve()))
+      );
+    }
+  });
 });

@@ -15,29 +15,29 @@ Every requirement starts as `TODO` and moves to `PARTIAL` or `OK` only with veri
 | MUST-06 | Afișare avertizări oficiale hidrologice (`cod galben` / `cod portocaliu` / `cod roșu`). | TODO | - | - | - |
 | MUST-07 | Pagină publică per localitate din aval, redactată în limbaj simplu. | TODO | - | - | - |
 | MUST-08 | Pagină calitate date (rulări ingestie, prospețime, erori și lipsuri per sursă/stație). | TODO | - | - | - |
-| MUST-09 | Sistem de roluri (`vizitator`, `abonat`, `admin`) cu drepturi distincte. | TODO | - | - | - |
+| MUST-09 | Sistem de roluri (`vizitator`, `abonat`, `admin`) cu drepturi distincte. | PARTIAL | `src/middleware/auth.js:12-29`, `src/routes/auth.js:65-74` | `handles login (401/200), /api/me, RBAC 403/200, and logout` | `scripts/smoke.sh` local PASS (`401`/`403`/`200`); domain routes TBD |
 
 ## Technical
 
 | ID | Requirement | Status (TODO/PARTIAL/OK) | Code (file:line) | Test (test name) | Live Proof (URL or step) |
 |---|---|---|---|---|---|
-| TECH-01 | Stack Node.js + Express + PostgreSQL, cu mediu local reproductibil prin Docker Compose (`postgres:16`). | TODO | - | - | - |
-| TECH-02 | Migrări de bază de date versionate și reproductibile. | TODO | - | - | - |
+| TECH-01 | Stack Node.js + Express + PostgreSQL, cu mediu local reproductibil prin Docker Compose (`postgres:16`). | OK | `package.json:1-26`, `docker-compose.yml:1-35`, `Dockerfile:1-17` | `Phase A+B skeleton integration (real PostgreSQL)` | `docker compose up -d db` + `scripts/smoke.sh` local PASS |
+| TECH-02 | Migrări de bază de date versionate și reproductibile. | OK | `migrations/001_init.sql:1-16`, `src/db/migrate.js:10-47` | `tracks 001_init.sql in schema_migrations and keeps seed idempotent` | `npm run migrate` applied `001_init.sql` cleanly |
 | TECH-03 | Schemă PostgreSQL cu minim 6 tabele și relații reale (chei străine și constrângeri). | TODO | - | - | - |
-| TECH-04 | Deploy de producție pe Render (Web Service, deploy automat din `main`) conectat la PostgreSQL persistent extern (Neon / Supabase). | TODO | - | - | - |
+| TECH-04 | Deploy de producție pe Render (Web Service, deploy automat din `main`) conectat la PostgreSQL persistent extern (Neon / Supabase). | PARTIAL | `Dockerfile:1-17`, `docs/DEPLOY.md:1-53`, `scripts/smoke.sh:1-74` | `scripts/smoke.sh` local PASS | Pending Render + Neon provisioning & push to `main` |
 | TECH-05 | Declanșare programată a ingestiei în producție fără tunel (aplicația funcționează independent de laptop). | TODO | - | - | - |
-| TECH-06 | Fără cod mort (no dead code) în repository. | TODO | - | - | - |
-| TECH-07 | CI automat pe instanță reală `postgres:16`, care rulează testele, `ledger-lint.py` și `npm audit`. | TODO | - | - | - |
+| TECH-06 | Fără cod mort (no dead code) în repository. | OK | `eslint.config.js:1-44`, `src/` | `npm run lint` | `npm run lint` PASS (0 warnings/errors) |
+| TECH-07 | CI automat pe instanță reală `postgres:16`, care rulează testele, `ledger-lint.py` și `npm audit`. | OK | `.github/workflows/ci.yml:1-56` | `npm run lint`, `npm test`, `ledger-lint.py`, `npm audit` | Local equivalent PASS; CI triggers on push/PR |
 
 ## Security
 
 | ID | Requirement | Status (TODO/PARTIAL/OK) | Code (file:line) | Test (test name) | Live Proof (URL or step) |
 |---|---|---|---|---|---|
-| SEC-01 | Autentificare și RBAC impuse server-side, returnând `401` pentru neautentificat și `403` pentru neautorizat. | TODO | - | - | - |
-| SEC-02 | Rate limiting persistat în baza de date (nu in-memory). | TODO | - | - | - |
-| SEC-03 | Protecție HTTP prin Helmet, inclusiv CSP și HSTS. | TODO | - | - | - |
-| SEC-04 | Fără secrete de fallback în cod (niciun `|| 'dev-secret'` sau echivalent); validare strictă la pornire. | TODO | - | - | - |
-| SEC-05 | Normalizare și validare `BASE_URL`. | TODO | - | - | - |
+| SEC-01 | Autentificare și RBAC impuse server-side, returnând `401` pentru neautentificat și `403` pentru neautorizat. | OK | `src/middleware/auth.js:12-29`, `src/routes/auth.js:65-74`, `src/auth/session.js:8-63` | `returns 401...`, `handles login (401/200), /api/me, RBAC 403/200, and logout` | `scripts/smoke.sh` local PASS (`401`/`403`/`200`) |
+| SEC-02 | Rate limiting persistat în baza de date (nu in-memory). | OK | `migrations/001_init.sql:9-16`, `src/auth/rateLimit.js:9-64`, `src/routes/auth.js:19-50` | `persists login rate limit in PostgreSQL and returns 429 after 5 failed attempts` | Verified `login_rate_limits` persistence on `postgres:16` |
+| SEC-03 | Protecție HTTP prin Helmet, inclusiv CSP și HSTS. | OK | `src/app.js:16-37` | `GET / and GET /login render HTML with strict Helmet CSP header`, `sets HSTS and Secure cookie attributes in production behind an HTTPS proxy` | Verified strict CSP & prod HSTS + `Secure` cookie in tests |
+| SEC-04 | Fără secrete de fallback în cod (niciun `|| 'dev-secret'` sau echivalent); validare strictă la pornire. | OK | `src/config.js:47-58`, `src/db/seed.js:14-46` | `loadConfig — fail-fast env validation` | Unit tests 6/6 PASS; zero fallback secrets |
+| SEC-05 | Normalizare și validare `BASE_URL`. | OK | `src/config.js:1-35`, `src/config.js:60-69` | `normalizeBaseUrl` | Unit tests 3/3 PASS (rejects `https://https://`, enforces HTTPS in prod) |
 | SEC-06 | Stream-uri și token-uri private protejate (fără acces neautorizat sau expunere în loguri/răspunsuri). | TODO | - | - | - |
 
 ## Twist

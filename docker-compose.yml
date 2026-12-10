@@ -28,7 +28,7 @@ services:
       NODE_ENV: ${NODE_ENV:-development}
       PORT: 3000
       DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-p36_hidro}
-      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      SESSION_SECRET: ${SESSION_SECRET:-}
       BASE_URL: ${BASE_URL:-http://localhost:3000}
 
 volumes:
