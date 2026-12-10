@@ -8,8 +8,8 @@
 Aplicație web care colectează zilnic (sau mai des) cotele apelor de la stațiile hidrometrice din bazinul ales, le compară cu pragurile oficiale **CA / CI / CP** (`normal` / `atenție` / `inundație` / `pericol`), arată tendințe și trimite alerte localităților din aval.
 
 ## 2. Arie și scop ales
-- **Județ / Bazin:** Județul Sibiu / Bazinul hidrografic Olt.
-- **Stații vizate:** inclusiv stația **Sibiu** pe râul **Cibin** + stații hidrometrice din județul Sibiu / bazinul Olt publicate de ABA Olt / INHGA.
+- **Focus principal:** **Râul Cibin și afluenții săi din județul Sibiu** (administrativ parte din Bazinul Hidrografic Olt / ABA Olt).
+- **Stații vizate (minim 5):** prioritar stații hidrometrice de pe **Râul Cibin** (și afluenții săi din județul Sibiu), completate cu stații vecine din județul Sibiu / bazinul Olt **doar dacă** în datele oficiale reale de pe `apeolt.ro` / `hidro.ro` nu există 5 stații distincte pe Cibin. Lista exactă de stații, pragurile `CA / CI / CP` și timpii de propagare se stabilesc exclusiv după analiza surselor oficiale reale.
 
 ## 3. Stack și hosting ales
 - **Backend & DB:** Node.js + Express + PostgreSQL.
@@ -18,8 +18,8 @@ Aplicație web care colectează zilnic (sau mai des) cotele apelor de la stații
 
 ## 4. Contribuție umană (`DATA.md` + `FIELD.md`)
 - **Surse oficiale (`DATA.md`):** INHGA (`hidro.ro`) + ABA Olt (`apeolt.ro`).
-- **Istoric real:** minim 14 zile de date reale colectate pentru minim 5 stații.
-- **Fișă de teren (`FIELD.md`):** vizită la minim o stație/miră (ex. râul Cibin în Sibiu) cu poză a mirei + comparație între citirea din teren și valoarea publicată oficial.
+- **Istoric real:** minim 14 zile de date reale colectate pentru minim 5 stații (prioritar pe Râul Cibin; completare cu stații vecine din județul Sibiu / bazinul Olt doar dacă nu sunt 5 stații distincte pe Cibin în datele oficiale).
+- **Fișă de teren (`FIELD.md`):** vizită la stația/mira de pe **râul Cibin în municipiul Sibiu** (nu pe cursul principal al Oltului), cu poză a mirei + comparație între citirea din teren și valoarea publicată oficial.
 - **Validare cu comunitatea (`FIELD.md`):** discuție cu 3 oameni dintr-o localitate afectată de inundații.
 
 ## 5. Cerințe funcționale obligatorii (Must-haves)
