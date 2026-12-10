@@ -99,7 +99,7 @@ them; a ticket with UI has a design subtask instead (team addon).
 - Design board: none yet (review mocks directly in browser via `docs/design/mocks/*.html`)
 - Figma: none
 - Token source in mocks: `docs/design/mocks/mock-theme.css` (**approved**, `D-005`, confirmed `2026-12-10`)
-- Token source in app code (future migration after approval): `src/public/styles.css` (currently minimal Phase A+B skeleton; not modified in Part D)
+- Token source in app code: `src/public/styles.css` (migrated to approved `D-005` tokens)
 
 ## Project-specific guardrails (**approved** — `D-005`, confirmed `2026-12-10`)
 - **Strict CSS rule (no inline styles):** Never use inline `style="..."` attributes anywhere in mocks (`docs/design/mocks/`) or future application HTML, and never set visual CSS properties inline from JavaScript. All styling must use design tokens (`var(--...)`) and semantic CSS classes defined in an external stylesheet (`docs/design/mocks/mock-theme.css` for mocks; `src/public/styles.css` for production after approval).
@@ -225,5 +225,4 @@ Every text/background pair below is verified ≥ 4.5:1 (WCAG AA) in both Light a
 ## Hard-coded values found (to migrate)
 | path:line | Value | Should be |
 |---|---|---|
-| `src/public/styles.css:2-35` | Legacy skeleton tokens (`--bg`, `--surface`, `--text`, `--primary`, `--error-*`, `--radius`, `--space-1..4`) | Approved `--color-*`, `--radius-*`, `--space-*` tokens (`D-005`, migrate in next UI `/plan` + `/build`) |
-| `src/public/styles.css:52,73,90,95-97,122-125,154` | Raw `rem` / `px` sizes (`34rem`, `1.5rem`, `0.35rem`, `44px`, `0.625rem 0.75rem`) | `--touch-min`, `--text-*`, `--space-*` scale tokens |
+| *(none — `src/public/styles.css` migrated to approved `D-005` tokens on 2026-12-10)* | — | — |

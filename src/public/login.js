@@ -1,4 +1,53 @@
 (function () {
+  const THEME_STORAGE_KEY = 'p36_theme';
+  const root = document.documentElement;
+  const themeToggleBtn = document.getElementById('theme-toggle');
+
+  function getResolvedTheme() {
+    const explicit = root.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') {
+      return explicit;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+    return 'light';
+  }
+
+  function applyTheme(mode) {
+    if (mode === 'dark' || mode === 'light') {
+      root.setAttribute('data-theme', mode);
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, mode);
+      } catch {
+        // Ignore storage restrictions.
+      }
+    }
+    if (themeToggleBtn) {
+      const active = getResolvedTheme();
+      themeToggleBtn.setAttribute('aria-pressed', active === 'dark' ? 'true' : 'false');
+      themeToggleBtn.setAttribute(
+        'aria-label',
+        active === 'dark' ? 'Comută pe temă luminoasă' : 'Comută pe temă întunecată'
+      );
+      themeToggleBtn.textContent = active === 'dark' ? 'Temă: Întunecat' : 'Temă: Luminos';
+    }
+  }
+
+  let savedTheme = null;
+  try {
+    savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+  } catch {
+    savedTheme = null;
+  }
+  applyTheme(savedTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      applyTheme(getResolvedTheme() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
   const form = document.getElementById('login-form');
   const errorBox = document.getElementById('login-error');
   const submitBtn = document.getElementById('login-submit');

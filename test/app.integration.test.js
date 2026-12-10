@@ -151,12 +151,26 @@ describe('Phase A+B skeleton integration (real PostgreSQL)', () => {
     assert.ok(csp, 'expected Content-Security-Policy header');
     assert.doesNotMatch(csp, /unsafe-inline/);
     const homeHtml = await home.text();
-    assert.match(homeHtml, /Cotele râurilor Sibiu \/ Bazinul Olt — P36/);
+    assert.match(homeHtml, /P36 · Râul Cibin · Sibiu/);
+    assert.doesNotMatch(homeHtml, /Bazinul Olt/i);
+    assert.doesNotMatch(homeHtml, /\bstyle=/i);
     assert.match(homeHtml, /href="\/login"/);
+
+    const css = await fetch(`${baseUrl}/public/styles.css`);
+    assert.equal(css.status, 200);
+    const cssText = await css.text();
+    assert.match(cssText, /--color-status-normal-bg/);
+    assert.match(cssText, /--color-status-atentie-bg/);
+    assert.match(cssText, /--color-status-inundatie-bg/);
+    assert.match(cssText, /--color-status-pericol-bg/);
+    assert.match(cssText, /--color-status-stale-bg/);
 
     const login = await fetch(`${baseUrl}/login`);
     assert.equal(login.status, 200);
     const loginHtml = await login.text();
+    assert.match(loginHtml, /P36 · Râul Cibin · Sibiu/);
+    assert.doesNotMatch(loginHtml, /Bazinul Olt/i);
+    assert.doesNotMatch(loginHtml, /\bstyle=/i);
     assert.match(loginHtml, /<form[^>]*>/i);
     assert.match(loginHtml, /name="username"/);
     assert.match(loginHtml, /name="password"/);
