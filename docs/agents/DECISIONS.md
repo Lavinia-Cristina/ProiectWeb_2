@@ -12,6 +12,8 @@
 - D-003 · Versioned plain SQL migrations
 - D-004 · Security baseline (auth, DB rate limit, fail-fast secrets, headers)
 - D-005 · Design token system, hydrological semantics, and zero inline CSS/JS
+- D-006 · Multi-source hydrological data strategy and unit separation
+- D-007 · Official station thresholds, gauge units, and Twist rules (hysteresis, gappy rapid-rise, propagation)
 
 ---
 
@@ -50,3 +52,17 @@
 - **Rule:** All P36 UI mocks and application HTML must use only the approved Light/Dark design tokens in `docs/design/DESIGN.md` (`prefers-color-scheme: dark` + manual `html[data-theme]` toggle, ≥ 4.5:1 text contrast, ≥ 3:1 UI/focus contrast, ≥ 44px `--touch-min` hit targets, tabular numerals, and INHGA/ABA Olt semantic statuses `normal`, `atentie`, `inundatie`, `pericol`, `stale` paired with geometric symbols and Romanian labels). Never write inline `style="..."` attributes, inline `<script>` blocks, or inline event handlers (`onclick=...`); keep all styling in external CSS stylesheets and interactivity in external CSP-safe scripts.
 - **Why:** Guarantees accessible hydrological warning readability across Light/Dark themes and mobile/desktop viewports while staying compatible with `D-004` strict Helmet CSP.
 - **Evidence:** `docs/design/DESIGN.md`, `docs/design/registry.yaml`, `docs/design/mocks/mock-theme.css`, `docs/design/mocks/mock-preview.js`, `docs/design/mocks/DS-02.html`, `docs/design/mocks/DS-04.html`.
+
+## D-006 · Multi-source hydrological data strategy and unit separation
+- **Status:** approved
+- **Confirmed:** 2026-12-13
+- **Rule:** Collect daily continuous river discharge (`discharge_m3s`, `m³/s`) from Open-Meteo Flood API (Copernicus EMS GloFAS v4) across the 6 verified Sibiu/Cibin/Hârtibaciu/Olt river cells (`gura-raului-cibin`, `cristian-cibin`, `sibiu-cibin`, `casolt-hartibaciu`, `talmaciu-cibin`, `cornet-olt`); ingest official hydrological warnings (`galben` / `portocaliu` / `rosu`) and daily narrative bulletins from INHGA (`hidro.ro`) via an isolated HTML parser; use ABA Olt (`apeolt.ro` / `storage.rcs-rds.ro` 2021–2022 archive PDFs) solely as official reference for `CA / CI / CP` thresholds and historical fixtures without bypassing password-protected 2026 links. Persist `level_cm` (allowing negative integers relative to gauge zero, per ABA Olt `H=-66`) and `discharge_m3s` in separate columns with `UNIQUE (station_id, measured_at, source_code)` idempotency; never fabricate synthetic `m³/s → cm` conversions.
+- **Why:** Live verification on 2026-12-13 (`docs/DATA.md`) and field visit on 2026-12-12 (`docs/FIELD.md`) proved ABA Olt 2026 links are password-protected, `gis2.rowater.ro:8989` times out, and `hidro.ro` publishes narrative bulletins without a daily Cibin level table in normal flow; resolves `Q-003`.
+- **Evidence:** `docs/DATA.md`, `docs/FIELD.md`, `docs/data/fixtures/`, `docs/field/Raport Masuratori Hidro Web08042022.pdf`, `migrations/002_domain.sql`.
+
+## D-007 · Official station thresholds, gauge units, and Twist rules (hysteresis, gappy rapid-rise, propagation)
+- **Status:** approved
+- **Confirmed:** 2026-12-13
+- **Rule:** Store station thresholds in `cm` relative to local gauge zero (`1 dm = 10 cm` on physical staff gauges, shown with plain-language meter equivalence per `docs/FIELD.md`): `talmaciu-cibin` (`42383 TALMACIU`: `CA=150`, `CI=250`, `CP=300`), `cornet-olt` (`42318 CORNET`: `CA=200`, `CI=350`, `CP=530`), `sibiu-cibin` (`CA=300`, `CI=350` observed on the `25–39 dm` staff gauge; `CP` kept `NULL` until officially documented), and upstream/tributary cells `NULL` until officially confirmed. Apply Twist rules in pure domain functions: (1) **Hysteresis (`TWIST-01`)** — enter `atentie` at `level_cm >= CA` (escalate at `CI` / `CP`), exit to `normal` only when BOTH `level_cm <= CA - X` (default `X=15 cm`) AND held continuously for `>= Y` hours (default `Y=3 h`), resetting on any bounce; (2) **Rapid rise (`TWIST-02`)** — over sliding window `W=6 h` on uneven timestamps, compute `Δlevel / Δt` only for valid pairs with `Δt >= 1 h` and internal consecutive gap `<= 3 h` (flag larger gaps `gapDetected: true`, never linearly interpolate across gaps), triggering at `>= 15 cm/h` or `>= 30 cm` continuous rise in `6 h`; (3) **Downstream propagation (`TWIST-03`)** — model directed upstream→downstream graph via `stations.upstream_station_id` and `localities.propagation_delay_minutes` (explicitly labeled as estimated hydrological travel time, e.g., Sibiu → Mohu/Șelimbăr `45 min`, Sibiu → Tălmaciu `150 min`, Tălmaciu → Boița/Cornet `105 min`) with plain-language Romanian explanation in `alerts.explanation`.
+- **Why:** Prevents flapping around `CA`, handles real-world gappy hydrological series honestly without synthetic interpolation, and provides actionable downstream lead times grounded in verified ABA Olt thresholds and the 2026-12-12 Cibin field visit.
+- **Evidence:** `docs/DATA.md`, `docs/FIELD.md`, `migrations/002_domain.sql`, `src/domain/twist.js`, `test/twist.test.js`.

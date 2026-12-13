@@ -11,7 +11,7 @@
 ## Index
 - Q-001 · What tech stack, framework, and runtime will this project use? · _answered_
 - Q-002 · How do we screenshot this app (light and dark)?
-- Q-003 · What data sources or external APIs provide river levels and flood alerts?
+- Q-003 · What data sources or external APIs provide river levels and flood alerts? · _answered_
 - Q-004 · What are the flood alert threshold levels, domain terms, and user roles? · _investigating_
 - Q-005 · What is the release and deployment flow (branches, hosting, environments)? · _answered_
 
@@ -29,15 +29,15 @@
 - **Who answers:** Project owner
 
 ## Q-003 · What data sources or external APIs provide river levels and flood alerts?
-- **Status:** open
-- **Proposed answer:** Official sources INHGA (`hidro.ro`) and ABA Olt (`apeolt.ro`) per `docs/brief.md`. Scope clarified (2026-12-10): primary focus is **Râul Cibin and its tributaries in Sibiu County** (administratively within Bazinul Hidrografic Olt / ABA Olt); the minimum 5 stations must prioritize Râul Cibin and add neighboring Sibiu County / Olt basin stations only if fewer than 5 distinct Cibin stations exist in the real official data. Exact endpoints, HTML schemas, and station list remain TBD until inspecting the live official sources (`DATA.md`).
+- **Status:** answered
+- **Answered:** 2026-12-13 — Multi-source strategy combining Open-Meteo Flood API (Copernicus EMS GloFAS v4) for daily discharge across 6 verified Sibiu/Cibin/Hârtibaciu/Olt cells, INHGA (`hidro.ro`) HTML parser for official hydrological warnings and narrative bulletins, and ABA Olt (`apeolt.ro` 2021–2022 archive PDFs) solely for verified `CA/CI/CP` thresholds and historical fixtures (2026 links are password-protected). Recorded as `D-006` and `C-001`..`C-003`.
 - **Blocks:** Data ingestion architecture, external contracts in `CONTRACTS.md`, and station data model.
 - **Who answers:** Project owner
 
 ## Q-004 · What are the flood alert threshold levels, domain terms, and user roles?
 - **Status:** investigating
-- **Proposed answer:** User roles settled (`vizitator`, `abonat`, `admin`) and threshold codes (`CA`, `CI`, `CP` → `normal`, `atenție`, `inundație`, `pericol`) from `docs/brief.md`. Scope clarified (2026-12-10): primary domain scope is **Râul Cibin and its tributaries in Sibiu County**, and the `FIELD.md` field-visit station is on **Râul Cibin in municipiul Sibiu** (not on the main Olt stem). Exact per-station thresholds, hysteresis values (`X cm` / `Y ore`), downstream propagation delays, and community vocabulary remain TBD until real `apeolt.ro` / `hidro.ro` data analysis and field interviews.
-- **Blocks:** Domain vocabulary in `CONTEXT.md`, alert rules, and UI screens in `docs/design/registry.yaml`.
+- **Proposed answer:** User roles (`vizitator`, `abonat`, `admin`), threshold codes (`CA`, `CI`, `CP` → `normal`, `atenție`, `inundație`, `pericol`), verified station thresholds (`42383 TALMACIU`, `42318 CORNET`, `sibiu-cibin` `CA=300/CI=350`), hysteresis defaults (`X=15 cm`, `Y=3 h`), rapid-rise parameters (`W=6 h`, `max_gap=3 h`, `>= 15 cm/h` or `>= 30 cm / 6 h`), and estimated downstream propagation delays are settled in `D-007`. Remaining items before marking `Q-004` fully answered and populating `CONTEXT.md`: official `CP` confirmation for `sibiu-cibin` (and upstream thresholds if obtained) plus community vocabulary from the 3 real interviews in `docs/FIELD.md`.
+- **Blocks:** Domain vocabulary in `CONTEXT.md` and final wording on `DS-04`.
 - **Who answers:** Project owner
 
 ## Q-005 · What is the release and deployment flow (branches, hosting, environments)?

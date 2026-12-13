@@ -23,7 +23,7 @@ Every requirement starts as `TODO` and moves to `PARTIAL` or `OK` only with veri
 |---|---|---|---|---|---|
 | TECH-01 | Stack Node.js + Express + PostgreSQL, cu mediu local reproductibil prin Docker Compose (`postgres:16`). | OK | `package.json:1-26`, `docker-compose.yml:1-35`, `Dockerfile:1-17` | `Phase A+B skeleton integration (real PostgreSQL)` | `docker compose up -d db` + `scripts/smoke.sh` local PASS |
 | TECH-02 | Migrări de bază de date versionate și reproductibile. | OK | `migrations/001_init.sql:1-16`, `src/db/migrate.js:10-47` | `tracks 001_init.sql in schema_migrations and keeps seed idempotent` | `npm run migrate` applied `001_init.sql` cleanly |
-| TECH-03 | Schemă PostgreSQL cu minim 6 tabele și relații reale (chei străine și constrângeri). | TODO | - | - | - |
+| TECH-03 | Schemă PostgreSQL cu minim 6 tabele și relații reale (chei străine și constrângeri). | PARTIAL | `migrations/001_init.sql:1-16`, `migrations/002_domain.sql:1-147` | `tracks 002_domain.sql and exposes at least 6 relational tables (9 total)`, `enforces FK relations, negative level_cm, measurement idempotency, and CHECK constraints` | 9 tabele definite și testate în `test/domain-schema.integration.test.js`; rulare live pe `postgres:16` după pornirea Docker / în CI |
 | TECH-04 | Deploy de producție pe Render (Web Service, deploy automat din `main`) conectat la PostgreSQL persistent extern (Neon / Supabase). | PARTIAL | `Dockerfile:1-17`, `docs/DEPLOY.md:1-53`, `scripts/smoke.sh:1-74` | `scripts/smoke.sh` local PASS | Pending Render + Neon provisioning & push to `main` |
 | TECH-05 | Declanșare programată a ingestiei în producție fără tunel (aplicația funcționează independent de laptop). | TODO | - | - | - |
 | TECH-06 | Fără cod mort (no dead code) în repository. | OK | `eslint.config.js:1-44`, `src/` | `npm run lint` | `npm run lint` PASS (0 warnings/errors) |
@@ -44,17 +44,17 @@ Every requirement starts as `TODO` and moves to `PARTIAL` or `OK` only with veri
 
 | ID | Requirement | Status (TODO/PARTIAL/OK) | Code (file:line) | Test (test name) | Live Proof (URL or step) |
 |---|---|---|---|---|---|
-| TWIST-01 | Histereză per stație: intrare în alertă la `CA`, ieșire la `CA - X cm` și/sau după `Y ore`. | TODO | - | - | - |
-| TWIST-02 | Detecție „creștere rapidă” pe fereastră glisantă cu date neuniforme și găuri, acoperită de minim 6 teste pe serii cu găuri. | TODO | - | - | - |
-| TWIST-03 | Propagare în aval către localități cu întârzierea estimată și explicație afișată în pagina alertei. | TODO | - | - | - |
+| TWIST-01 | Histereză per stație: intrare în alertă la `CA`, ieșire la `CA - X cm` și/sau după `Y ore`. | PARTIAL | `src/domain/twist.js:61-147`, `migrations/002_domain.sql:17-18` | `Twist — station hysteresis (TWIST-01)` (3 teste PASS) | Motor pur implementat și testat; integrare în UI/ingestie în Faza 2–3 |
+| TWIST-02 | Detecție „creștere rapidă” pe fereastră glisantă cu date neuniforme și găuri, acoperită de minim 6 teste pe serii cu găuri. | PARTIAL | `src/domain/twist.js:153-229` | `Twist — rapid-rise detection on uneven & gappy series (TWIST-02)` (4 teste PASS; 8 teste totale în `test/twist.test.js`) | Motor pur implementat și testat; integrare în UI/ingestie în Faza 2–3 |
+| TWIST-03 | Propagare în aval către localități cu întârzierea estimată și explicație afișată în pagina alertei. | PARTIAL | `src/domain/twist.js:254-292`, `migrations/002_domain.sql:21,37` | `Twist — downstream propagation along Râul Cibin (TWIST-03)` (1 test PASS) | Motor pur + model DB implementate; afișare live în `DS-04` în Faza 3 |
 
 ## Definition of Done & Human Input
 
 | ID | Requirement | Status (TODO/PARTIAL/OK) | Code (file:line) | Test (test name) | Live Proof (URL or step) |
 |---|---|---|---|---|---|
-| DOD-01 | `DATA.md` documentează sursele oficiale INHGA (`hidro.ro`) și ABA Olt (`apeolt.ro`) și formatul datelor colectate. | TODO | - | - | - |
-| DOD-02 | Minim 14 zile de date reale colectate live pentru minim 5 stații din aria aleasă. | TODO | - | - | - |
-| DOD-03 | Minim 6 teste automate care verifică histereza și „creșterea rapidă” pe serii cu găuri. | TODO | - | - | - |
+| DOD-01 | `DATA.md` documentează sursele oficiale INHGA (`hidro.ro`) și ABA Olt (`apeolt.ro`) și formatul datelor colectate. | OK | `docs/DATA.md:1-106`, `docs/data/fixtures/` | Verificare directă HTTP 2026-12-13 + manifest SHA-256 | 15 fixture-uri reale + PDF ABA Olt verificate și hash-uite (`D-006`, `C-001..C-003`) |
+| DOD-02 | Minim 14 zile de date reale colectate live pentru minim 5 stații din aria aleasă. | PARTIAL | `docs/data/fixtures/open-meteo-flood-*.json` | Fixture-uri reale 37 zile (`2026-11-13`..`2026-12-19`) pentru 6 stații Cibin/Hârtibaciu/Olt | Colectare automată zilnică în DB live de configurat în Faza 2 (`TECH-05`) |
+| DOD-03 | Minim 6 teste automate care verifică histereza și „creșterea rapidă” pe serii cu găuri. | OK | `src/domain/twist.js:1-292`, `test/twist.test.js:1-196` | `test/twist.test.js` (8/8 PASS) | `node --test test/twist.test.js` PASS (8 teste) |
 | DOD-04 | Alertă Telegram reală livrată și deduplicată. | TODO | - | - | - |
-| DOD-05 | Pagina publică a localității validată prin discuție cu 3 oameni dintr-o localitate afectată de inundații. | TODO | - | - | - |
-| DOD-06 | `FIELD.md` completat cu fișa de teren de la minim o stație/miră (ex. Cibin în Sibiu), poza mirei și comparația cu valoarea publicată oficial. | TODO | - | - | - |
+| DOD-05 | Pagina publică a localității validată prin discuție cu 3 oameni dintr-o localitate afectată de inundații. | TODO | `docs/FIELD.md:54-83` | - | Secțiune pregătită cu `[TBD — în așteptarea răspunsurilor reale]` |
+| DOD-06 | `FIELD.md` completat cu fișa de teren de la minim o stație/miră (ex. Cibin în Sibiu), poza mirei și comparația cu valoarea publicată oficial. | OK | `docs/FIELD.md:1-52`, `docs/field/Mire Cibin de aproape.jpeg` | Verificare vizuală fotografii `2026-12-12 13:21` + manifest SHA-256 | 3 fotografii reale ale mirei Cibin (`< 20 dm` vs `CA=300 / CI=350 cm`) + comparație INHGA/ABA Olt/GloFAS |

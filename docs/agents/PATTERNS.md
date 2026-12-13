@@ -9,6 +9,7 @@
 - PATTERN-001 · Fail-fast env config with normalized BASE_URL · candidate
 - PATTERN-002 · Transactional SQL migrations and opt-in idempotent seed · candidate
 - PATTERN-003 · PostgreSQL-backed login rate limit with Retry-After · candidate
+- PATTERN-004 · Pure-function hydrological Twist engine for gappy uneven time series · candidate
 
 ---
 
@@ -26,3 +27,8 @@
 - **Status:** candidate
 - **How:** Persist failed authentication counts and expiry windows in PostgreSQL (`login_rate_limits`) using atomic `INSERT ... ON CONFLICT DO UPDATE` upserts, return `429` with a `Retry-After` header once the threshold is reached, and delete the row on successful login.
 - **Example:** `src/auth/rateLimit.js`, `src/routes/auth.js`, `test/app.integration.test.js`
+
+## PATTERN-004 · Pure-function hydrological Twist engine for gappy uneven time series
+- **Status:** candidate
+- **How:** Keep hydrological alert logic (station hysteresis, rapid-rise detection on uneven timestamps with gap awareness, and upstream-to-downstream propagation timing/explanations) as pure, deterministic functions with explicit millisecond timestamps and zero DB/HTTP I/O so edge cases on gappy series are exhaustively unit-tested without mocking.
+- **Example:** `src/domain/twist.js`, `test/twist.test.js`
