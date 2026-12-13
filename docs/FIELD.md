@@ -45,7 +45,7 @@
 3. Cât de clari vă sunt termenii oficiali `CA` (cota de atenție), `CI` (cota de inundație), `CP` (cota de pericol)?
 
 ### Persoana 1
-- **Profil / localitate / acord:** `[COMPLETEAZĂ TU: prenume/inițiale + localitate + acord da]`
+- **Profil / localitate / acord:** `Sandu Mihai, Sibiu`
 - **Data discuției:** `2026-12-13`
 - **Citat exact (fapte reale):**
   - Întrebarea 1 (când vrea alertă): *„Aș vrea să fiu notificat/să știu când crește peste limitele lui normale mai întâi, iar dacă are o creștere alarmantă să știu că e risc de pericol.”*
@@ -54,13 +54,13 @@
 - **Ce schimbăm în aplicație pe baza feedback-ului:** prag de atenție înainte de pericol + alertare imediată pentru creșteri rapide (regula Twist) vs. avertizare cu ~24h înainte la creșteri lente (prognoză), plus ghid clar pe `DS-04` care explică în limbaj simplu ce înseamnă `CA` / `CI` / `CP` și când există risc real.
 
 ### Persoana 2
-- **Profil / localitate / acord:** `[COMPLETEAZĂ TU: prenume/inițiale + localitate + acord da]`
+- **Profil / localitate / acord:** `Tofalvi Ana, Sibiu`
 - **Data discuției:** `2026-12-13`
 - **Citat exact (fapte reale):** *„1. Alertă la telefon ! 2. Depinde de caz: 5 minute, 30 minute, 0 oră, o zi ! 3. este ok”*
 - **Ce schimbăm în aplicație pe baza feedback-ului:** prioritate pe notificări directe pe telefon (Telegram / email), cu timp de alertare adaptat urgenței (câteva minute – 30 min în situații critice/rapide vs. 1h–1 zi în evoluție treptată).
 
 ### Persoana 3
-- **Profil / localitate / acord:** `[COMPLETEAZĂ TU: prenume/inițiale + localitate + acord da]`
+- **Profil / localitate / acord:** `Botea Loredana, Sibiu`
 - **Data discuției:** `2026-12-13`
 - **Citat exact (fapte reale):** *„1. Ca sa supraviețuiesc, notificare. 2. 30 minute în Telegram 3. cota de atentie”*
 - **Ce schimbăm în aplicație pe baza feedback-ului:** confirmarea canalului Telegram ca opțiune principală de notificare rapidă (~30 min) și evidențierea „Cotei de atenție” ca punct de reper de bază în `DS-04`, explicând alături și treptele următoare (`CI`, `CP`).
