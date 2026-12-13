@@ -10,7 +10,7 @@ Lista de task-uri operaționale, aliniată cu [`docs/REQUIREMENTS.md`](docs/REQU
 - [x] Diagramă ER completă în [`docs/agents/ARCHITECTURE.md`](docs/agents/ARCHITECTURE.md) și [`README.md`](README.md)
 - [x] Decizii `D-006`, `D-007` + contracte externe `C-001`..`C-003` în ledger
 - [x] Motor pur Twist [`src/domain/twist.js`](src/domain/twist.js) + 8 teste unitare pe histereză, serii cu goluri și propagare în aval [`test/twist.test.js`](test/twist.test.js) (`TWIST-01`, `TWIST-02`, `TWIST-03`, `DOD-03`)
-- [ ] Pornire Docker Desktop local și rulare `npm test` complet (inclusiv `test/domain-schema.integration.test.js` pe `postgres:16`)
+- [x] Pornire Docker Desktop local și rulare `npm test` complet (27/27 PASS pe `postgres:16`, inclusiv `test/domain-schema.integration.test.js`)
 - [ ] Completare `AI_LOG.md` (contribuție umană) și predare Checkpoint P2
 
 ## Faza 2 — Ingestie live (≥ 14 zile) și API domeniu
