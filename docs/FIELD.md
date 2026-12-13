@@ -1,6 +1,6 @@
 # FIELD.md — Observație de teren și validare cu comunitatea (P36 · Râul Cibin, Sibiu)
 
-> **Principiu de integritate:** Acest fișier documentează exclusiv observații fizice reale realizate de autor la Râul Cibin și surse oficiale/API verificate la 12–13 decembrie 2026. Secțiunea de validare cu cele 3 persoane rămâne marcată `[TBD — în așteptarea răspunsurilor reale]` până la desfășurarea discuțiilor reale.
+> **Principiu de integritate:** Acest fișier documentează exclusiv observații fizice reale realizate de autor la Râul Cibin (`12.12.2026`), surse oficiale/API verificate la `13.12.2026` și cele 3 răspunsuri reale primite din comunitate la `13.12.2026`. Niciun citat sau detaliu nu este inventat.
 
 ---
 
@@ -37,29 +37,30 @@
 
 ## 2. Validare cu comunitatea (3 persoane dintr-o localitate afectată de inundații)
 
-> **Status curent (`2026-12-13`):** `[TBD — în așteptarea răspunsurilor reale]`
-> Niciun nume, citat sau răspuns nu este precompletat înainte de discuțiile reale. După realizarea interviurilor, fiecare fișă de mai jos se completează cu data, localitatea, observațiile reale ale persoanei și modificările concrete aduse paginii publice a localității (`DS-04`).
+> **Status curent (`2026-12-13`):** Completat cu cele **3 răspunsuri reale** primite la `2026-12-13` (rămâne de completat de către autor doar câmpul de profil/localitate/acord acolo unde este marcat `[COMPLETEAZĂ TU: ...]`).
 
-### Protocol de discuție (pregătit pentru validarea paginii `DS-04`)
-1. De unde aflați în prezent dacă crește Cibinul / Hârtibaciul sau dacă este cod de inundații în zonă?
-2. Dacă primiți mesajul „Cota 300 cm (CA)” vs. „Nivel crescut, la ~2–3 ore în aval de Sibiu, risc de revărsare în zonele joase”, ce informație vă ajută concret să luați o decizie?
-3. Prin ce canal ați prefera să primiți o alertă (Telegram / email / SMS) și cât de des ar deveni deranjante alertele repetate (motivația histerezei)?
-4. Ce lipsește sau e neclar pe pagina publică a localității ([`docs/design/mocks/DS-04.html`](design/mocks/DS-04.html))?
+### Protocol de discuție (validare alerte și pagina `DS-04`)
+1. Când și cum ați vrea să fiți notificat dacă crește nivelul râului?
+2. Cât de devreme și pe ce canal preferați alerta?
+3. Cât de clari vă sunt termenii oficiali `CA` (cota de atenție), `CI` (cota de inundație), `CP` (cota de pericol)?
 
 ### Persoana 1
-- **Localitate / profil:** `[TBD — în așteptarea răspunsurilor reale]`
-- **Data discuției:** `[TBD]`
-- **Ce a spus (fapte reale):** `[TBD — în așteptarea răspunsurilor reale]`
-- **Ce schimbăm în aplicație pe baza feedback-ului:** `[TBD]`
+- **Profil / localitate / acord:** `[COMPLETEAZĂ TU: prenume/inițiale + localitate + acord da]`
+- **Data discuției:** `2026-12-13`
+- **Citat exact (fapte reale):**
+  - Întrebarea 1 (când vrea alertă): *„Aș vrea să fiu notificat/să știu când crește peste limitele lui normale mai întâi, iar dacă are o creștere alarmantă să știu că e risc de pericol.”*
+  - Întrebarea 2 (cât de devreme / canal): *„Ar fi «comod» să fie proporțional: dacă creșterea e lentă, să știu cu o zi înainte, iar dacă e rapidă, să știu cât mai repede se poate.”*
+  - Întrebarea 3 (termeni CA/CI/CP): *„Ca și om de rând, consider că niciunul din termeni nu îmi este foarte clar, deoarece niciuna din instituțiile publice nu are campanii de înștiințare. Deci, mi-ar plăcea ca, măcar o aplicație pe care o folosesc, să îmi explice puțin termenii și să pot să mă ghidez să știu când e pericol.”*
+- **Ce schimbăm în aplicație pe baza feedback-ului:** prag de atenție înainte de pericol + alertare imediată pentru creșteri rapide (regula Twist) vs. avertizare cu ~24h înainte la creșteri lente (prognoză), plus ghid clar pe `DS-04` care explică în limbaj simplu ce înseamnă `CA` / `CI` / `CP` și când există risc real.
 
 ### Persoana 2
-- **Localitate / profil:** `[TBD — în așteptarea răspunsurilor reale]`
-- **Data discuției:** `[TBD]`
-- **Ce a spus (fapte reale):** `[TBD — în așteptarea răspunsurilor reale]`
-- **Ce schimbăm în aplicație pe baza feedback-ului:** `[TBD]`
+- **Profil / localitate / acord:** `[COMPLETEAZĂ TU: prenume/inițiale + localitate + acord da]`
+- **Data discuției:** `2026-12-13`
+- **Citat exact (fapte reale):** *„1. Alertă la telefon ! 2. Depinde de caz: 5 minute, 30 minute, 0 oră, o zi ! 3. este ok”*
+- **Ce schimbăm în aplicație pe baza feedback-ului:** prioritate pe notificări directe pe telefon (Telegram / email), cu timp de alertare adaptat urgenței (câteva minute – 30 min în situații critice/rapide vs. 1h–1 zi în evoluție treptată).
 
 ### Persoana 3
-- **Localitate / profil:** `[TBD — în așteptarea răspunsurilor reale]`
-- **Data discuției:** `[TBD]`
-- **Ce a spus (fapte reale):** `[TBD — în așteptarea răspunsurilor reale]`
-- **Ce schimbăm în aplicație pe baza feedback-ului:** `[TBD]`
+- **Profil / localitate / acord:** `[COMPLETEAZĂ TU: prenume/inițiale + localitate + acord da]`
+- **Data discuției:** `2026-12-13`
+- **Citat exact (fapte reale):** *„1. Ca sa supraviețuiesc, notificare. 2. 30 minute în Telegram 3. cota de atentie”*
+- **Ce schimbăm în aplicație pe baza feedback-ului:** confirmarea canalului Telegram ca opțiune principală de notificare rapidă (~30 min) și evidențierea „Cotei de atenție” ca punct de reper de bază în `DS-04`, explicând alături și treptele următoare (`CI`, `CP`).
