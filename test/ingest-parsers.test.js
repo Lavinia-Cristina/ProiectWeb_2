@@ -8,6 +8,7 @@ import {
   parseOpenMeteoFloodPayload,
 } from '../src/ingest/openMeteoFlood.js';
 import {
+  buildInhgaRequestHeaders,
   parseInhgaBulletinDetailHtml,
   parseInhgaBulletinListHtml,
   parseInhgaWarningDetailHtml,
@@ -136,6 +137,14 @@ describe('INHGA hidro.ro HTML parser (C-002 real fixtures)', () => {
     assert.match(bulletin.title, /Caracterizarea stării râurilor/i);
     assert.equal(bulletin.mentionsOltCibin, false);
     assert.ok(bulletin.summary.length > 40);
+  });
+
+  it('builds browser-compatible HTTP headers for hidro.ro requests', () => {
+    const headers = buildInhgaRequestHeaders();
+    assert.ok(headers['user-agent'] && headers['user-agent'].includes('Mozilla/5.0'));
+    assert.match(headers.accept, /text\/html/);
+    assert.match(headers['accept-language'], /ro-RO/i);
+    assert.equal(headers.referer, 'https://www.hidro.ro/');
   });
 });
 

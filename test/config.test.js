@@ -107,6 +107,51 @@ describe('loadConfig — fail-fast env validation', () => {
     });
     assert.equal(prodCfg.cronSecret, VALID_SECRET);
   });
+
+  it('loads optional notification env vars without fallbacks and validates SMTP_URL / ALERT_FROM_EMAIL', () => {
+    const bare = loadConfig({
+      DATABASE_URL: VALID_DB,
+      SESSION_SECRET: VALID_SECRET,
+    });
+    assert.equal(bare.telegramBotToken, null);
+    assert.equal(bare.smtpUrl, null);
+    assert.equal(bare.resendApiKey, null);
+    assert.equal(bare.alertFromEmail, null);
+
+    assert.throws(
+      () =>
+        loadConfig({
+          DATABASE_URL: VALID_DB,
+          SESSION_SECRET: VALID_SECRET,
+          SMTP_URL: 'http://not-smtp.example.com',
+          ALERT_FROM_EMAIL: 'alerte@p36.ro',
+        }),
+      /SMTP_URL/
+    );
+
+    assert.throws(
+      () =>
+        loadConfig({
+          DATABASE_URL: VALID_DB,
+          SESSION_SECRET: VALID_SECRET,
+          RESEND_API_KEY: 're_test_key_123',
+        }),
+      /ALERT_FROM_EMAIL/
+    );
+
+    const configured = loadConfig({
+      DATABASE_URL: VALID_DB,
+      SESSION_SECRET: VALID_SECRET,
+      TELEGRAM_BOT_TOKEN: '123456:ABC-test-token',
+      SMTP_URL: 'smtps://user:pass@smtp.example.com:465',
+      RESEND_API_KEY: 're_test_key_123',
+      ALERT_FROM_EMAIL: 'alerte@p36.ro',
+    });
+    assert.equal(configured.telegramBotToken, '123456:ABC-test-token');
+    assert.equal(configured.smtpUrl, 'smtps://user:pass@smtp.example.com:465');
+    assert.equal(configured.resendApiKey, 're_test_key_123');
+    assert.equal(configured.alertFromEmail, 'alerte@p36.ro');
+  });
 });
 
 describe('normalizeBaseUrl', () => {
