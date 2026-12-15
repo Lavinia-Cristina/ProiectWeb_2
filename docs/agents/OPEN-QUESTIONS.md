@@ -12,7 +12,7 @@
 - Q-001 · What tech stack, framework, and runtime will this project use? · _answered_
 - Q-002 · How do we screenshot this app (light and dark)?
 - Q-003 · What data sources or external APIs provide river levels and flood alerts? · _answered_
-- Q-004 · What are the flood alert threshold levels, domain terms, and user roles? · _investigating_
+- Q-004 · What are the flood alert threshold levels, domain terms, and user roles? · _answered_
 - Q-005 · What is the release and deployment flow (branches, hosting, environments)? · _answered_
 
 ---
@@ -35,8 +35,8 @@
 - **Who answers:** Project owner
 
 ## Q-004 · What are the flood alert threshold levels, domain terms, and user roles?
-- **Status:** investigating
-- **Proposed answer:** User roles (`vizitator`, `abonat`, `admin`), threshold codes (`CA`, `CI`, `CP` → `normal`, `atenție`, `inundație`, `pericol`), verified station thresholds (`42383 TALMACIU`, `42318 CORNET`, `sibiu-cibin` `CA=300/CI=350`), hysteresis defaults (`X=15 cm`, `Y=3 h`), rapid-rise parameters (`W=6 h`, `max_gap=3 h`, `>= 15 cm/h` or `>= 30 cm / 6 h`), and estimated downstream propagation delays are settled in `D-007`. Remaining items before marking `Q-004` fully answered and populating `CONTEXT.md`: official `CP` confirmation for `sibiu-cibin` (and upstream thresholds if obtained) plus community vocabulary from the 3 real interviews in `docs/FIELD.md`.
+- **Status:** answered
+- **Answered:** 2026-12-15 — Confirmed domain terms and user roles based on `D-005`..`D-007` and the 3 completed real community interviews in `docs/FIELD.md`: threshold codes `CA` / `CI` / `CP`, hydrological states `normal` / `atentie` / `inundatie` / `pericol` / `stale`, gauge units `dm` vs `cm` (`1 dm = 10 cm`) and separate `m³/s`, user roles `vizitator` / `abonat` / `admin`, and notification channels `email` / `telegram`. Recorded in `CONTEXT.md`.
 - **Blocks:** Domain vocabulary in `CONTEXT.md` and final wording on `DS-04`.
 - **Who answers:** Project owner
 

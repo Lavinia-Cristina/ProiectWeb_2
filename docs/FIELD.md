@@ -37,7 +37,7 @@
 
 ## 2. Validare cu comunitatea (3 persoane dintr-o localitate afectată de inundații)
 
-> **Status curent (`2026-12-13`):** Completat cu cele **3 răspunsuri reale** primite la `2026-12-13` (rămâne de completat de către autor doar câmpul de profil/localitate/acord acolo unde este marcat `[COMPLETEAZĂ TU: ...]`).
+> **Status curent (`2026-12-13`):** Completat cu cele **3 răspunsuri reale** și profilele validate (`Sandu Mihai, Sibiu`, `Tofalvi Ana, Sibiu`, `Botea Loredana, Sibiu`) primite la `2026-12-13`.
 
 ### Protocol de discuție (validare alerte și pagina `DS-04`)
 1. Când și cum ați vrea să fiți notificat dacă crește nivelul râului?

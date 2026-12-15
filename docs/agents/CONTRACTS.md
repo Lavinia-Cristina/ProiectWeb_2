@@ -9,6 +9,7 @@
 <!-- graffino-agentic:end -->
 
 ## Index
+- C-004 · Phase 2 Ingestion and Read-Only Domain HTTP API · provided
 - C-001 · Open-Meteo Flood API (Copernicus EMS GloFAS v4) · external
 - C-002 · INHGA (hidro.ro) HTML warnings and daily bulletins · external
 - C-003 · ABA Olt historical daily hydro PDF format · external
@@ -16,6 +17,16 @@
 ---
 
 ## Provided
+
+### C-004 · Phase 2 Ingestion and Read-Only Domain HTTP API
+- **Status:** approved
+- **Confirmed:** 2026-12-15
+- **Interface:**
+  - `POST /api/internal/ingest` — authenticated by `Authorization: Bearer <CRON_SECRET>` or `X-Cron-Secret: <CRON_SECRET>`; optional JSON body `{ sources?: ('open_meteo_flood'|'inhga_hidro')[], pastDays?: 1..92, forecastDays?: 0..16 }`; returns `200` on `ok`/`partial`, `400` on invalid payload, `401` on missing/invalid secret, `503` when `CRON_SECRET` is unconfigured, `502` when all requested sources fail.
+  - `GET /api/stations` — public JSON returning active stations ordered upstream→downstream with thresholds (`ca_cm`, `ci_cm`, `cp_cm`), coordinates, `upstream_station_slug`, latest non-forecast measurement, `is_stale` (`> 36 h`), and linked localities.
+  - `GET /api/warnings` — public JSON returning `official_warnings` ordered by `ends_at DESC, starts_at DESC` (optional `?active=true` filter) with `is_active` and `affects_olt_cibin` flags.
+  - `GET /api/data-quality` — public JSON returning latest and recent `ingestion_runs` per source plus per-station measurement counts (`total_readings`, `historical_days`, `latest_measured_at`, `is_stale`).
+- **Evidence:** `src/routes/domain.js`, `.github/workflows/ingest.yml`, `test/ingest.integration.test.js`.
 
 ## Consumed
 

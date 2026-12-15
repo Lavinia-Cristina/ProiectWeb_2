@@ -6,22 +6,24 @@
 <!-- graffino-agentic:end -->
 
 ## Index
-- PATTERN-001 · Fail-fast env config with normalized BASE_URL · candidate
-- PATTERN-002 · Transactional SQL migrations and opt-in idempotent seed · candidate
+- PATTERN-001 · Fail-fast env config with normalized BASE_URL · approved
+- PATTERN-002 · Transactional SQL migrations and opt-in idempotent seed · approved
 - PATTERN-003 · PostgreSQL-backed login rate limit with Retry-After · candidate
 - PATTERN-004 · Pure-function hydrological Twist engine for gappy uneven time series · candidate
 
 ---
 
 ## PATTERN-001 · Fail-fast env config with normalized BASE_URL
-- **Status:** candidate
+- **Status:** approved
+- **Confirmed:** 2026-12-15
 - **How:** Validate all required environment variables at startup through a pure `loadConfig(env)` function (no fallback secrets, explicit production length/HTTPS checks, reject double-protocol `BASE_URL` strings and strip trailing slashes). Pass the resulting `config` object into `createApp({ pool, config })` so unit and integration tests stay isolated from `process.env`.
 - **Example:** `src/config.js`, `src/app.js`, `test/config.test.js`
 
 ## PATTERN-002 · Transactional SQL migrations and opt-in idempotent seed
-- **Status:** candidate
-- **How:** Execute numbered `.sql` files from `migrations/` in lexicographical order inside per-file `BEGIN`/`COMMIT` transactions tracked in `schema_migrations`. Keep seed scripts opt-in via `SEED_*` environment variables with `ON CONFLICT DO NOTHING` so re-runs are safe and no credentials are hardcoded.
-- **Example:** `migrations/001_init.sql`, `src/db/migrate.js`, `src/db/seed.js`
+- **Status:** approved
+- **Confirmed:** 2026-12-15
+- **How:** Execute numbered `.sql` files from `migrations/` in lexicographical order inside per-file `BEGIN`/`COMMIT` transactions tracked in `schema_migrations`. Keep credential seed scripts opt-in via `SEED_*` environment variables with `ON CONFLICT DO NOTHING` and keep domain reference seeds idempotent with `ON CONFLICT (slug) DO UPDATE` so re-runs are safe and no credentials are hardcoded.
+- **Example:** `migrations/001_init.sql`, `src/db/migrate.js`, `src/db/seed.js`, `src/db/seedDomain.js`
 
 ## PATTERN-003 · PostgreSQL-backed login rate limit with Retry-After
 - **Status:** candidate
