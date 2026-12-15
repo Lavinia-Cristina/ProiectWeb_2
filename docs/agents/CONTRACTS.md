@@ -10,6 +10,7 @@
 
 ## Index
 - C-004 · Phase 2 Ingestion and Read-Only Domain HTTP API · provided
+- C-005 · Phase 3 Public Views, Station/Locality Detail, Subscriber Alerts & Admin HTTP API · provided
 - C-001 · Open-Meteo Flood API (Copernicus EMS GloFAS v4) · external
 - C-002 · INHGA (hidro.ro) HTML warnings and daily bulletins · external
 - C-003 · ABA Olt historical daily hydro PDF format · external
@@ -27,6 +28,17 @@
   - `GET /api/warnings` — public JSON returning `official_warnings` ordered by `ends_at DESC, starts_at DESC` (optional `?active=true` filter) with `is_active` and `affects_olt_cibin` flags.
   - `GET /api/data-quality` — public JSON returning latest and recent `ingestion_runs` per source plus per-station measurement counts (`total_readings`, `historical_days`, `latest_measured_at`, `is_stale`).
 - **Evidence:** `src/routes/domain.js`, `.github/workflows/ingest.yml`, `test/ingest.integration.test.js`.
+
+### C-005 · Phase 3 Public Views, Station/Locality Detail, Subscriber Alerts & Admin HTTP API
+- **Status:** approved
+- **Confirmed:** 2026-12-15
+- **Interface:**
+  - Public HTML: `GET /` (`DS-02`), `GET /statii/:slug` (`DS-03`), `GET /localitati` & `GET /localitati/:slug` (`DS-04`), `GET /calitate-date` (`DS-06`), `GET /login` (`DS-01`).
+  - Protected HTML: `GET /alerte` (`DS-05`, `abonat`/`admin`, redirects to `/login?next=/alerte` if unauthenticated), `GET /admin` (`DS-07`, `admin` only — `401` unauthenticated, `403` `abonat`, `200` `admin`).
+  - Public JSON: `GET /api/stations/:slug?days=7|30|90` (station metadata, thresholds, live Twist hysteresis & rapid-rise evaluation, `6h`/`12h`/`24h` trends, measurements, linked localities) and `GET /api/localities` & `GET /api/localities/:slug` (plain-language status, upstream propagation chain, active warnings, emergency contacts; zero subscriber PII).
+  - Subscriber JSON (`requireAuth` → `401`, scoped strictly to `req.user`): `GET /api/subscriptions`, `POST /api/subscriptions`, `DELETE /api/subscriptions/:id`, `POST /api/subscriptions/:id/test`, `GET /api/alerts`.
+  - Admin JSON (`requireRole('admin')` → `401`/`403`): `PATCH /api/admin/stations/:slug`, `PATCH /api/admin/localities/:slug`, `POST /api/admin/ingest`, `POST /api/admin/alerts/evaluate`.
+- **Evidence:** `src/routes/pages.js`, `src/routes/domain.js`, `src/routes/alerts.js`, `src/routes/admin.js`, `test/phase3.integration.test.js`.
 
 ## Consumed
 

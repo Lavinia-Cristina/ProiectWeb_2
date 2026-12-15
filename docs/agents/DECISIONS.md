@@ -15,6 +15,7 @@
 - D-006 · Multi-source hydrological data strategy and unit separation
 - D-007 · Official station thresholds, gauge units, and Twist rules (hysteresis, gappy rapid-rise, propagation)
 - D-008 · Scheduled live ingestion without tunnel, CRON_SECRET auth, and read-only domain APIs
+- D-009 · Phase 3 SSR + CSP-safe SVG views, optional Email/Telegram alerts, deduplication, SEC-06 privacy, and INHGA WAF resilience
 
 ---
 
@@ -74,3 +75,10 @@
 - **Rule:** Run scheduled live ingestion strictly for public unauthenticated sources (`open_meteo_flood`, `inhga_hidro`) inside isolated per-source error boundaries, logging every execution to `ingestion_runs` (`ok` / `partial` / `error`); keep `aba_olt_archive` strictly on-demand/CLI against archival PDFs (`C-003`) without polling password-protected 2026 URLs. Protect `POST /api/internal/ingest` with `CRON_SECRET` (zero fallback secret; optional at server boot, validated fail-fast `>= 32` chars in production when set; returns `503` when unconfigured and `401` on missing/invalid `Authorization: Bearer` or `X-Cron-Secret` via SHA-256 + `crypto.timingSafeEqual`; never log or echo secret values). Trigger production schedules (`TECH-05`) via GitHub Actions `.github/workflows/ingest.yml` (`schedule` twice daily + `workflow_dispatch`), waking Render Free with `/health` retries before calling `POST /api/internal/ingest`. Expose public read-only JSON endpoints `GET /api/stations`, `GET /api/warnings`, and `GET /api/data-quality`.
 - **Why:** Guarantees continuous >= 14-day multi-source collection (`DOD-02`) independent of the developer laptop (`TECH-05`) while staying resilient to Render Free sleep cycles and upholding `D-004` secret hygiene.
 - **Evidence:** `src/config.js`, `src/ingest/runner.js`, `src/routes/domain.js`, `.github/workflows/ingest.yml`, `docs/DEPLOY.md`, `test/ingest.integration.test.js`.
+
+## D-009 · Phase 3 SSR + CSP-safe SVG views, optional Email/Telegram alerts, deduplication, SEC-06 privacy, and INHGA WAF resilience
+- **Status:** approved
+- **Confirmed:** 2026-12-15
+- **Rule:** Render all Phase 3 screens (`DS-01`..`DS-07`) as server-rendered HTML styled exclusively via approved `D-005` tokens in `src/public/styles.css`, progressive enhancement in external `src/public/login.js` / `src/public/app.js`, and pure SVG charts/maps styled with CSS classes (zero external CDN, zero inline `style="..."`, zero inline `<script>` / `onclick`). Make notification providers optional at boot with zero fallback secrets (`TELEGRAM_BOT_TOKEN` via native `fetch` to Telegram Bot API; email via `SMTP_URL` using `nodemailer` and/or `RESEND_API_KEY` over HTTPS with `ALERT_FROM_EMAIL`). Deduplicate all generated alerts via deterministic `alerts.dedup_key` (`UNIQUE`, `ON CONFLICT DO NOTHING`). Enforce `SEC-06`: never log or echo notification tokens/URLs and never expose subscriber `destination` on public routes or HTML; scope `/api/subscriptions` and `/api/alerts` strictly to the authenticated owner. Send standard browser-like HTTP headers (`User-Agent`, `Accept`, `Accept-Language`, `Referer`) to `hidro.ro` and record a clear diagnostic message on `HTTP 403` (WAF/cloud IP block) without impacting `open_meteo_flood`.
+- **Why:** Delivers full Phase 3 public/subscriber/admin workflows (`MUST-02`..`MUST-09`, `DOD-04`, `SEC-06`) under strict Helmet CSP (`D-004`) while keeping production resilient to INHGA cloud-IP WAF filtering.
+- **Evidence:** `src/config.js`, `src/ingest/inhgaWarnings.js`, `src/domain/stationMetrics.js`, `src/alerts/notifier.js`, `src/alerts/evaluator.js`, `src/routes/alerts.js`, `src/routes/admin.js`, `src/routes/pages.js`, `test/phase3.integration.test.js`.

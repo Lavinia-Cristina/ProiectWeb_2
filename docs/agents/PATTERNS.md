@@ -9,8 +9,8 @@
 - PATTERN-001 · Fail-fast env config with normalized BASE_URL · approved
 - PATTERN-002 · Transactional SQL migrations and opt-in idempotent seed · approved
 - PATTERN-003 · PostgreSQL-backed login rate limit with Retry-After · candidate
-- PATTERN-004 · Pure-function hydrological Twist engine for gappy uneven time series · candidate
-- PATTERN-005 · Isolated per-source ingestion with timing-safe CRON_SECRET auth · candidate
+- PATTERN-004 · Pure-function hydrological Twist engine for gappy uneven time series · approved
+- PATTERN-005 · Isolated per-source ingestion with timing-safe CRON_SECRET auth · approved
 
 ---
 
@@ -32,11 +32,13 @@
 - **Example:** `src/auth/rateLimit.js`, `src/routes/auth.js`, `test/app.integration.test.js`
 
 ## PATTERN-004 · Pure-function hydrological Twist engine for gappy uneven time series
-- **Status:** candidate
+- **Status:** approved
+- **Confirmed:** 2026-12-15
 - **How:** Keep hydrological alert logic (station hysteresis, rapid-rise detection on uneven timestamps with gap awareness, and upstream-to-downstream propagation timing/explanations) as pure, deterministic functions with explicit millisecond timestamps and zero DB/HTTP I/O so edge cases on gappy series are exhaustively unit-tested without mocking.
 - **Example:** `src/domain/twist.js`, `test/twist.test.js`
 
 ## PATTERN-005 · Isolated per-source ingestion with timing-safe CRON_SECRET auth
-- **Status:** candidate
+- **Status:** approved
+- **Confirmed:** 2026-12-15
 - **How:** Run each public data source (`open_meteo_flood`, `inhga_hidro`) inside its own error boundary that records `ingestion_runs` (`ok` / `partial` / `error`) without blocking sibling sources, and guard `POST /api/internal/ingest` with `CRON_SECRET` verified via SHA-256 + `crypto.timingSafeEqual` (`503` when unconfigured, `401` on mismatch, never logging secret values).
 - **Example:** `src/ingest/runner.js`, `src/routes/domain.js`, `test/ingest.integration.test.js`
