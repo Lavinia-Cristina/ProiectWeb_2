@@ -75,6 +75,37 @@ describe('loadConfig — fail-fast env validation', () => {
     assert.equal(cfg.isProduction, false);
     assert.equal(cfg.port, 3000);
     assert.equal(cfg.baseUrl, 'http://localhost:3000');
+    assert.equal(cfg.cronSecret, null);
+  });
+
+  it('loads CRON_SECRET without fallback and enforces >= 32 chars in production when set', () => {
+    const devCfg = loadConfig({
+      DATABASE_URL: VALID_DB,
+      SESSION_SECRET: VALID_SECRET,
+      CRON_SECRET: 'local-cron-token',
+    });
+    assert.equal(devCfg.cronSecret, 'local-cron-token');
+
+    assert.throws(
+      () =>
+        loadConfig({
+          NODE_ENV: 'production',
+          DATABASE_URL: VALID_DB,
+          SESSION_SECRET: VALID_SECRET,
+          BASE_URL: 'https://p36.onrender.com',
+          CRON_SECRET: 'too-short-cron-secret',
+        }),
+      /CRON_SECRET/
+    );
+
+    const prodCfg = loadConfig({
+      NODE_ENV: 'production',
+      DATABASE_URL: VALID_DB,
+      SESSION_SECRET: VALID_SECRET,
+      BASE_URL: 'https://p36.onrender.com',
+      CRON_SECRET: VALID_SECRET,
+    });
+    assert.equal(prodCfg.cronSecret, VALID_SECRET);
   });
 });
 

@@ -91,7 +91,7 @@ describe('Domain schema 002_domain.sql integration (real PostgreSQL)', () => {
          latitude, longitude, ca_cm, ci_cm, cp_cm, upstream_station_id
        )
        VALUES (
-         'test-cibin-talmaciu', '42383', 'Tălmaciu (test)', 'Cibin', 'Sibiu', 'Olt',
+         'test-cibin-talmaciu', 'test-42383', 'Tălmaciu (test)', 'Cibin', 'Sibiu', 'Olt',
          45.675, 24.225, 150, 250, 300, $1
        )
        RETURNING id`,
