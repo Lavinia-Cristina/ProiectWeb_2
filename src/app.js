@@ -4,13 +4,15 @@ import express from 'express';
 import helmet from 'helmet';
 import { attachUser } from './middleware/auth.js';
 import { createAuthRouter } from './routes/auth.js';
+import { createDomainRouter } from './routes/domain.js';
 import { createPagesRouter } from './routes/pages.js';
+import { runIngestion } from './ingest/runner.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
-export function createApp({ pool, config, rateLimitOptions = {} }) {
+export function createApp({ pool, config, rateLimitOptions = {}, ingestRunner = runIngestion }) {
   const app = express();
 
   app.set('trust proxy', 1);
@@ -52,6 +54,7 @@ export function createApp({ pool, config, rateLimitOptions = {} }) {
   app.use(attachUser(config.sessionSecret));
   app.use('/', createPagesRouter());
   app.use('/api', createAuthRouter({ pool, config, rateLimitOptions }));
+  app.use('/api', createDomainRouter({ pool, config, ingestRunner }));
 
   app.use((req, res) => {
     if (req.path.startsWith('/api/')) {

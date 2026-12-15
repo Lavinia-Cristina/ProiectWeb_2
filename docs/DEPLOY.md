@@ -22,8 +22,9 @@ Production architecture (`D-002`):
    - `NODE_ENV` = `production`
    - `DATABASE_URL` = `<Neon connection string with ?sslmode=require>`
    - `SESSION_SECRET` = `<random secret of at least 32 chars, e.g. generated with openssl rand -hex 32>`
+   - `CRON_SECRET` = `<random secret of at least 32 chars for POST /api/internal/ingest, generated with openssl rand -hex 32>`
    - `BASE_URL` = `https://<your-service>.onrender.com` (exact HTTPS origin, no trailing slash, no duplicate `https://https://`)
-5. Trigger the first deploy. On startup, the container runs `node src/db/migrate.js` (creating `schema_migrations`, `users`, `login_rate_limits`) and then starts `node src/server.js`.
+5. Trigger the first deploy. On startup, the container runs `node src/db/migrate.js` (creating `schema_migrations`, auth tables, and the 7 hydrological domain tables from `002_domain.sql`) and then starts `node src/server.js`.
 
 ## 3. Seed Test Accounts (One-Off, Idempotent)
 Never hardcode passwords in code. Seed `abonat` and `admin` accounts once against the Neon database (either from Render Shell or locally with `DATABASE_URL` pointing to Neon):
@@ -51,3 +52,15 @@ bash scripts/smoke.sh https://<your-service>.onrender.com
 ```
 
 Expected output: every check prints `PASS` (`/health` 200, `/login` 200, `/api/me` 401, `/api/admin/ping` 403 for `abonat` and 200 for `admin`).
+
+## 5. Scheduled Live Ingestion Without Tunnel (`D-008`, `TECH-05`)
+Live ingestion runs twice daily via GitHub Actions (`.github/workflows/ingest.yml`) against the Render Web Service without requiring the developer laptop:
+
+1. In GitHub repository **Settings → Secrets and variables → Actions**, add:
+   - `APP_BASE_URL` = `https://<your-service>.onrender.com`
+   - `CRON_SECRET` = `<exact same >= 32-char secret configured on Render>`
+2. Optionally seed the 6 verified Sibiu/Cibin/Hârtibaciu/Olt stations and 3 downstream localities once (`npm run seed:domain`), or trigger **Actions → Scheduled Hydrological Ingestion → Run workflow** (first run seeds stations automatically and backfills `pastDays=30` + `forecastDays=7` from Open-Meteo GloFAS plus INHGA warnings).
+3. Verify read-only public endpoints:
+   - `GET https://<your-service>.onrender.com/api/stations`
+   - `GET https://<your-service>.onrender.com/api/warnings`
+   - `GET https://<your-service>.onrender.com/api/data-quality`

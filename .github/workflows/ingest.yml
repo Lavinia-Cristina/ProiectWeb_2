@@ -1,0 +1,78 @@
+name: Scheduled Hydrological Ingestion
+
+on:
+  schedule:
+    - cron: '15 6,18 * * *'
+  workflow_dispatch:
+    inputs:
+      past_days:
+        description: 'Backfill window in days for Open-Meteo Flood (1..92)'
+        required: false
+        default: '30'
+
+concurrency:
+  group: scheduled-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Validate required secrets
+        env:
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_BASE_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "ERROR: APP_BASE_URL and CRON_SECRET repository secrets must be configured."
+            exit 1
+          fi
+
+      - name: Wake Render Web Service via /health
+        env:
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+        run: |
+          BASE="${APP_BASE_URL%/}"
+          for attempt in $(seq 1 15); do
+            STATUS=$(curl -sS -o /tmp/health.json -w "%{http_code}" --max-time 15 "${BASE}/health" || echo "000")
+            echo "Health check attempt ${attempt}/15 -> HTTP ${STATUS}"
+            if [ "$STATUS" = "200" ]; then
+              cat /tmp/health.json
+              echo ""
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "ERROR: Service did not become healthy in time."
+          exit 1
+
+      - name: Trigger POST /api/internal/ingest
+        env:
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          PAST_DAYS: ${{ github.event.inputs.past_days || '30' }}
+        run: |
+          BASE="${APP_BASE_URL%/}"
+          if ! [[ "$PAST_DAYS" =~ ^[0-9]+$ ]] || [ "$PAST_DAYS" -lt 1 ] || [ "$PAST_DAYS" -gt 92 ]; then
+            echo "ERROR: past_days must be an integer between 1 and 92."
+            exit 1
+          fi
+
+          PAYLOAD="{\"pastDays\":${PAST_DAYS},\"forecastDays\":7}"
+          HTTP_CODE=$(curl -sS -o /tmp/ingest-response.json -w "%{http_code}" \
+            --max-time 60 \
+            -X POST "${BASE}/api/internal/ingest" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD")
+
+          echo "Ingestion endpoint returned HTTP ${HTTP_CODE}"
+          cat /tmp/ingest-response.json
+          echo ""
+
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            echo "ERROR: Scheduled ingestion failed with HTTP ${HTTP_CODE}."
+            exit 1
+          fi
