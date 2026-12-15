@@ -68,6 +68,12 @@ export function loadConfig(env = process.env) {
 
   const baseUrl = normalizeBaseUrl(rawBaseUrl, { isProduction });
 
+  const rawCronSecret = typeof env.CRON_SECRET === 'string' ? env.CRON_SECRET.trim() : '';
+  if (rawCronSecret && isProduction && rawCronSecret.length < 32) {
+    throw new Error('CRON_SECRET must be at least 32 characters in production');
+  }
+  const cronSecret = rawCronSecret || null;
+
   return {
     nodeEnv,
     isProduction,
@@ -75,5 +81,6 @@ export function loadConfig(env = process.env) {
     databaseUrl,
     sessionSecret,
     baseUrl,
+    cronSecret,
   };
 }
