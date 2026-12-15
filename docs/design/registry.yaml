@@ -22,15 +22,16 @@ designs:
     route: /login
     roles: [vizitator, abonat, admin]
     requirements: [MUST-09, SEC-01, SEC-02]
-    status: draft
+    status: implemented
     mock: null
+    source: src/routes/pages.js
     screens: []
     uses: [DS-00, DS-08, DS-13]
     summary: >
       Autentificare cu email și parolă pentru rolurile abonat și admin, cu
       mesaje clare pentru credențiale greșite și blocare rate-limit (429 +
       Retry-After).
-    notes: Phase A+B minimal skeleton exists in src/; token-compliant mock not yet drawn.
+    notes: Implemented with approved D-005 tokens and DS-08 navigation; automated screenshots pending Q-002.
 
   - id: DS-02
     name: Situație Hidrologică & Hartă Stații
@@ -38,9 +39,10 @@ designs:
     route: /
     roles: [vizitator, abonat, admin]
     requirements: [MUST-02, MUST-03, MUST-06]
-    status: approved
+    status: implemented
     confirmed: 2026-12-10
     mock: docs/design/mocks/DS-02.html
+    source: src/routes/pages.js
     screens: []
     uses: [DS-00, DS-08, DS-09, DS-10, DS-11, DS-12, DS-13]
     summary: >
@@ -48,7 +50,7 @@ designs:
       (Cod Galben / Portocaliu / Roșu), hartă interactivă a stațiilor pe
       Râul Cibin și județul Sibiu + tabel/carduri stații cu Cotă curentă (cm),
       CA/CI/CP, Stare, Tendință 6/12/24h și Ultima actualizare.
-    notes: Approved in browser review (2026-12-10); keeps MOCK PREVIEW placeholder values pending DATA.md.
+    notes: Implemented from approved DS-02 mock with live PostgreSQL data; automated screenshots pending Q-002.
 
   - id: DS-03
     name: Pagină Detaliu Stație
@@ -56,15 +58,16 @@ designs:
     route: /statii/:slug
     roles: [vizitator, abonat, admin]
     requirements: [MUST-02, MUST-04, TWIST-01, TWIST-02]
-    status: draft
+    status: implemented
     mock: null
+    source: src/routes/pages.js
     screens: []
     uses: [DS-00, DS-08, DS-10, DS-11, DS-12, DS-13]
     summary: >
       Grafic istoric 7 / 30 / 90 zile cu linii de prag CA/CI/CP, indicator
       histereză activă (CA la intrare vs. CA - X cm / Y ore la ieșire),
       detecție „creștere rapidă” pe serii cu găuri și tabel istoric citiri.
-    notes: Mock not yet drawn; depends on approval of DS-00 tokens and DS-02 layout.
+    notes: Implemented directly on approved DS-00/DS-08..13 tokens per user approval (2026-12-15) with pure CSP-safe SVG chart; automated screenshots pending Q-002.
 
   - id: DS-04
     name: Pagină Localitate
@@ -72,9 +75,10 @@ designs:
     route: /localitati/:slug
     roles: [vizitator, abonat, admin]
     requirements: [MUST-07, TWIST-03, DOD-05]
-    status: approved
+    status: implemented
     confirmed: 2026-12-10
     mock: docs/design/mocks/DS-04.html
+    source: src/routes/pages.js
     screens: []
     uses: [DS-00, DS-08, DS-09, DS-10, DS-11, DS-12, DS-13]
     summary: >
@@ -82,7 +86,7 @@ designs:
       „Râul tău acum”, explicația pragurilor CA/CI/CP pe înțelesul tuturor,
       timp estimat de propagare din amonte, secțiune explicabilă „Ai primit
       alerta pentru că…” și ghid „Cine sună la cine” (112, ISU, primărie, vecini).
-    notes: Approved in browser review (2026-12-10); keeps MOCK PREVIEW placeholder values pending DATA.md and FIELD.md.
+    notes: Implemented from approved DS-04 mock and FIELD.md community interviews; automated screenshots pending Q-002.
 
   - id: DS-05
     name: Abonare Alerte Email & Telegram + Istoric Alerte
@@ -90,15 +94,16 @@ designs:
     route: /alerte
     roles: [abonat, admin]
     requirements: [MUST-05, MUST-09, SEC-01, DOD-04]
-    status: draft
+    status: implemented
     mock: null
+    source: src/routes/pages.js
     screens: []
     uses: [DS-00, DS-08, DS-10, DS-13]
     summary: >
       Gestionare abonamente pe stații și/sau localități din aval (prag minim,
       canale Email și Telegram cu verificare chat/token protejat) plus istoric
       alerte trimise și deduplicate.
-    notes: Mock not yet drawn.
+    notes: Implemented directly on approved DS-00/DS-08..13 tokens per user approval (2026-12-15); automated screenshots pending Q-002.
 
   - id: DS-06
     name: Calitatea Datelor
@@ -106,15 +111,16 @@ designs:
     route: /calitate-date
     roles: [vizitator, abonat, admin]
     requirements: [MUST-01, MUST-08]
-    status: draft
+    status: implemented
     mock: null
+    source: src/routes/pages.js
     screens: []
     uses: [DS-00, DS-08, DS-10, DS-13]
     summary: >
       Monitorizare publică a fiabilității datelor: stații fără citiri de X ore/zile,
       statusul ultimului import și al parserelor izolate per sursă (INHGA / ABA Olt),
       erori izolate și prospețimea seriilor.
-    notes: Mock not yet drawn.
+    notes: Implemented directly on approved DS-00/DS-08..13 tokens per user approval (2026-12-15); automated screenshots pending Q-002.
 
   - id: DS-07
     name: Panou Admin
@@ -122,15 +128,16 @@ designs:
     route: /admin
     roles: [admin]
     requirements: [MUST-01, MUST-09, SEC-01, TWIST-01, TWIST-03]
-    status: draft
+    status: implemented
     mock: null
+    source: src/routes/pages.js
     screens: []
     uses: [DS-00, DS-08, DS-10, DS-13]
     summary: >
       Administrare protejată server-side (401/403): configurare surse oficiale,
       stații hidrometrice, praguri CA/CI/CP și parametri histereză (X cm / Y ore),
       localități cu timpi de propagare din amonte și declanșare manuală ingestie.
-    notes: Mock not yet drawn.
+    notes: Implemented directly on approved DS-00/DS-08..13 tokens per user approval (2026-12-15); automated screenshots pending Q-002.
 
   - id: DS-08
     name: AppHeader & ThemeToggle

@@ -5,15 +5,25 @@ import helmet from 'helmet';
 import { attachUser } from './middleware/auth.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createDomainRouter } from './routes/domain.js';
+import { createAlertsRouter } from './routes/alerts.js';
+import { createAdminRouter } from './routes/admin.js';
 import { createPagesRouter } from './routes/pages.js';
 import { runIngestion } from './ingest/runner.js';
+import { createNotifier } from './alerts/notifier.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
-export function createApp({ pool, config, rateLimitOptions = {}, ingestRunner = runIngestion }) {
+export function createApp({
+  pool,
+  config,
+  rateLimitOptions = {},
+  ingestRunner = runIngestion,
+  notifier = null,
+}) {
   const app = express();
+  const effectiveNotifier = notifier || createNotifier(config);
 
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
@@ -52,9 +62,11 @@ export function createApp({ pool, config, rateLimitOptions = {}, ingestRunner = 
   });
 
   app.use(attachUser(config.sessionSecret));
-  app.use('/', createPagesRouter());
+  app.use('/', createPagesRouter({ pool, config, notifier: effectiveNotifier }));
   app.use('/api', createAuthRouter({ pool, config, rateLimitOptions }));
-  app.use('/api', createDomainRouter({ pool, config, ingestRunner }));
+  app.use('/api', createDomainRouter({ pool, config, ingestRunner, notifier: effectiveNotifier }));
+  app.use('/api', createAlertsRouter({ pool, notifier: effectiveNotifier }));
+  app.use('/api', createAdminRouter({ pool, ingestRunner, notifier: effectiveNotifier }));
 
   app.use((req, res) => {
     if (req.path.startsWith('/api/')) {

@@ -6,6 +6,24 @@ export const INHGA_BULLETINS_LIST_URL = 'https://www.hidro.ro/bulletin_type/bule
 
 const OLT_CIBIN_PATTERN = /\b(olt|cibin|h[aâ]rtibaciu|sibiu|t[aă]lmaciu)\b/i;
 
+export function buildInhgaRequestHeaders() {
+  return {
+    'user-agent':
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'accept-language': 'ro-RO,ro;q=0.9,en;q=0.5',
+    referer: 'https://www.hidro.ro/',
+    'cache-control': 'no-cache',
+  };
+}
+
+function formatInhgaHttpError(status, context) {
+  if (status === 403) {
+    return `HTTP 403 ${context} (blocat de WAF / IP de cloud pe hidro.ro; Open-Meteo rămâne activ)`;
+  }
+  return `HTTP ${status} ${context}`;
+}
+
 function decodeHtmlEntities(input) {
   if (!input) {
     return '';
@@ -283,12 +301,13 @@ export async function ingestInhgaWarnings(
   let fixtureSha256 = null;
 
   try {
+    const requestHeaders = buildInhgaRequestHeaders();
     const listRes = await fetchImpl(INHGA_WARNINGS_LIST_URL, {
-      headers: { accept: 'text/html' },
+      headers: requestHeaders,
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!listRes.ok) {
-      throw new Error(`HTTP ${listRes.status} fetching INHGA warnings list`);
+      throw new Error(formatInhgaHttpError(listRes.status, 'fetching INHGA warnings list'));
     }
     const listHtml = await listRes.text();
     fixtureSha256 = crypto.createHash('sha256').update(listHtml).digest('hex');
@@ -298,11 +317,11 @@ export async function ingestInhgaWarnings(
     for (const warningUrl of warningUrls) {
       try {
         const detailRes = await fetchImpl(warningUrl, {
-          headers: { accept: 'text/html' },
+          headers: requestHeaders,
           signal: AbortSignal.timeout(timeoutMs),
         });
         if (!detailRes.ok) {
-          throw new Error(`HTTP ${detailRes.status} for ${warningUrl}`);
+          throw new Error(formatInhgaHttpError(detailRes.status, `for ${warningUrl}`));
         }
         const detailHtml = await detailRes.text();
         const parsed = parseInhgaWarningDetailHtml(detailHtml, { sourceUrl: warningUrl });
@@ -347,7 +366,7 @@ export async function ingestInhgaWarnings(
     if (maxBulletins > 0) {
       try {
         const bulletinListRes = await fetchImpl(INHGA_BULLETINS_LIST_URL, {
-          headers: { accept: 'text/html' },
+          headers: requestHeaders,
           signal: AbortSignal.timeout(timeoutMs),
         });
         if (bulletinListRes.ok) {
@@ -357,7 +376,7 @@ export async function ingestInhgaWarnings(
           });
           for (const bulletinUrl of bulletinUrls) {
             const bRes = await fetchImpl(bulletinUrl, {
-              headers: { accept: 'text/html' },
+              headers: requestHeaders,
               signal: AbortSignal.timeout(timeoutMs),
             });
             if (bRes.ok) {

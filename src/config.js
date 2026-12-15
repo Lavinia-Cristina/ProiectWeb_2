@@ -74,6 +74,30 @@ export function loadConfig(env = process.env) {
   }
   const cronSecret = rawCronSecret || null;
 
+  const rawTelegramToken =
+    typeof env.TELEGRAM_BOT_TOKEN === 'string' ? env.TELEGRAM_BOT_TOKEN.trim() : '';
+  const telegramBotToken = rawTelegramToken || null;
+
+  const rawSmtpUrl = typeof env.SMTP_URL === 'string' ? env.SMTP_URL.trim() : '';
+  if (rawSmtpUrl && !/^smtps?:\/\//i.test(rawSmtpUrl)) {
+    throw new Error('SMTP_URL must use smtp:// or smtps://');
+  }
+  const smtpUrl = rawSmtpUrl || null;
+
+  const rawResendApiKey =
+    typeof env.RESEND_API_KEY === 'string' ? env.RESEND_API_KEY.trim() : '';
+  const resendApiKey = rawResendApiKey || null;
+
+  const rawAlertFromEmail =
+    typeof env.ALERT_FROM_EMAIL === 'string' ? env.ALERT_FROM_EMAIL.trim() : '';
+  if ((smtpUrl || resendApiKey) && (!rawAlertFromEmail || !rawAlertFromEmail.includes('@'))) {
+    throw new Error('ALERT_FROM_EMAIL must be a valid email address when SMTP_URL or RESEND_API_KEY is configured');
+  }
+  if (rawAlertFromEmail && !rawAlertFromEmail.includes('@')) {
+    throw new Error('ALERT_FROM_EMAIL must be a valid email address');
+  }
+  const alertFromEmail = rawAlertFromEmail || null;
+
   return {
     nodeEnv,
     isProduction,
@@ -82,5 +106,9 @@ export function loadConfig(env = process.env) {
     sessionSecret,
     baseUrl,
     cronSecret,
+    telegramBotToken,
+    smtpUrl,
+    resendApiKey,
+    alertFromEmail,
   };
 }

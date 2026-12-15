@@ -5,6 +5,7 @@ import { runMigrations } from '../db/migrate.js';
 import { seedDomain } from '../db/seedDomain.js';
 import { ingestOpenMeteoFlood } from './openMeteoFlood.js';
 import { ingestInhgaWarnings } from './inhgaWarnings.js';
+import { evaluateAndDispatchAlerts } from '../alerts/evaluator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 
@@ -21,6 +22,8 @@ export async function runIngestion(
     maxWarnings = 5,
     maxBulletins = 1,
     timeoutMs = 15000,
+    notifier = null,
+    evaluateAlerts = false,
   } = {}
 ) {
   const uniqueSources = [...new Set(sources)];
@@ -64,12 +67,22 @@ export async function runIngestion(
   const allFailed = statuses.length > 0 && statuses.every((s) => s === 'error');
   const partial = !allOk && !allFailed;
 
+  let alertsSummary = null;
+  if (evaluateAlerts || notifier) {
+    try {
+      alertsSummary = await evaluateAndDispatchAlerts(pool, { notifier, now });
+    } catch (err) {
+      alertsSummary = { error: err.message };
+    }
+  }
+
   return {
     ok: allOk,
     partial,
     allFailed,
     ranAt: new Date(now).toISOString(),
     results,
+    alerts: alertsSummary,
   };
 }
 

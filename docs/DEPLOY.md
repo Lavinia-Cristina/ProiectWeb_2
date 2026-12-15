@@ -64,3 +64,15 @@ Live ingestion runs twice daily via GitHub Actions (`.github/workflows/ingest.ym
    - `GET https://<your-service>.onrender.com/api/stations`
    - `GET https://<your-service>.onrender.com/api/warnings`
    - `GET https://<your-service>.onrender.com/api/data-quality`
+
+## 6. Optional Alert Notification Channels (`D-009`, `DOD-04`, `SEC-06`)
+Notification secrets are optional at boot and have zero fallbacks. Configure them only in Render **Environment Variables** (never commit values):
+
+- **Telegram (`telegram` channel):**
+  - `TELEGRAM_BOT_TOKEN` = `<bot token from @BotFather>`
+- **Email (`email` channel — choose HTTPS API or SMTP):**
+  - `ALERT_FROM_EMAIL` = `alerte@<your-domain>` (required when either email provider is set)
+  - `RESEND_API_KEY` = `<Resend API key>` *(recommended on Render Free if outbound SMTP ports are restricted)*
+  - `SMTP_URL` = `smtps://<user>:<pass>@<smtp-host>:465` *(or `smtp://...` for STARTTLS on port `587`)*
+
+Verify delivery from `/alerte` (authenticated as `abonat` or `admin`) by adding a subscription and clicking **Trimite test**.

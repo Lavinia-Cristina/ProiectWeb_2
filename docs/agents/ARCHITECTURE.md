@@ -11,12 +11,14 @@ Visual web application for **P36 · Cotele râurilor și alerte de inundații** 
 ## Parts
 | Part | Path | Responsibility | Talks to |
 |---|---|---|---|
-| Config | `src/config.js` | Fail-fast env loading, `BASE_URL` normalization | Process env |
-| DB Layer | `src/db/pool.js`, `migrate.js`, `seed.js`, `migrations/*.sql` | Pool setup, versioned SQL migrations (`001_init.sql`, `002_domain.sql`), idempotent test seed | PostgreSQL 16 |
+| Config | `src/config.js` | Fail-fast env loading, `BASE_URL` normalization, optional `CRON_SECRET` & notification channel validation | Process env |
+| DB Layer | `src/db/pool.js`, `migrate.js`, `seed.js`, `seedDomain.js`, `queries.js`, `migrations/*.sql` | Pool setup, versioned SQL migrations (`001_init.sql`, `002_domain.sql`), idempotent user & domain seeds, shared queries | PostgreSQL 16 |
 | Auth & Rate Limit | `src/auth/password.js`, `session.js`, `rateLimit.js`, `src/middleware/auth.js` | `scrypt` password hashing, HMAC cookies, DB rate limit, RBAC (`401`/`403`) | PostgreSQL (`users`, `login_rate_limits`) |
-| Hydrological Domain (Twist) | `src/domain/twist.js` | Pure hysteresis (`TWIST-01`), uneven/gappy rapid-rise (`TWIST-02`), and downstream propagation (`TWIST-03`) | Pure functions (zero I/O) |
-| HTTP App & Views | `src/app.js`, `src/server.js`, `src/routes/*`, `src/public/*` | Express wiring, Helmet CSP/HSTS, `/health`, `/`, `/login`, `/api/auth/*`, `/api/me`, `/api/admin/ping` | Auth & DB layers |
-| Ops & Verification | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`, `scripts/smoke.sh`, `docs/DEPLOY.md` | Local Docker, CI on `postgres:16`, Render + Neon deploy, live smoke checks | HTTP App, PostgreSQL |
+| Hydrological Domain | `src/domain/twist.js`, `src/domain/stationMetrics.js` | Pure hysteresis (`TWIST-01`), uneven/gappy rapid-rise (`TWIST-02`), downstream propagation (`TWIST-03`), 6h/12h/24h trends, pure CSP-safe SVG charts | Pure functions (zero I/O) |
+| Live Ingestion | `src/ingest/openMeteoFlood.js`, `inhgaWarnings.js`, `abaOltArchive.js`, `runner.js`, `time.js` | Isolated per-source parsers, `ingestion_runs` audit, Europe/Bucharest UTC conversion | Open-Meteo Flood, INHGA (`hidro.ro`), ABA Olt archive PDFs, PostgreSQL |
+| Alert Delivery | `src/alerts/notifier.js`, `src/alerts/evaluator.js` | Twist alert evaluation, atomic `dedup_key` deduplication, Telegram Bot API & Email (Resend/SMTP) dispatch with `SEC-06` redaction | PostgreSQL (`subscriptions`, `alerts`), Telegram API, Resend / SMTP |
+| HTTP App & Views | `src/app.js`, `src/server.js`, `src/routes/*`, `src/views/layout.js`, `src/public/*` | Express wiring, Helmet CSP/HSTS, SSR screens (`DS-01`..`DS-07`), public/subscriber/admin APIs (`C-004`, `C-005`) | Auth, Domain, Ingestion, Alerts & DB layers |
+| Ops & Verification | `Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`, `.github/workflows/ingest.yml`, `scripts/smoke.sh`, `docs/DEPLOY.md` | Local Docker, CI on `postgres:16`, scheduled ingestion without tunnel, Render + Neon deploy | HTTP App, PostgreSQL |
 
 ## Entity-Relationship Diagram (PostgreSQL — 9 relational tables)
 
@@ -165,6 +167,9 @@ erDiagram
 | `BASE_URL` | `.env` / Render | `src/config.js` | Normalized external origin; double-protocol rejected |
 | `SEED_ADMIN_USER`, `SEED_ADMIN_PASS` | `.env` / one-off seed | `src/db/seed.js` | Optional idempotent admin seed credentials |
 | `SEED_SUBSCRIBER_USER`, `SEED_SUBSCRIBER_PASS` | `.env` / one-off seed | `src/db/seed.js` | Optional idempotent subscriber seed credentials |
+| `CRON_SECRET` | Render / GitHub Actions Secrets | `src/config.js`, `src/routes/domain.js` | Optional at boot (`>=32` chars in prod when set); protects `POST /api/internal/ingest` |
+| `TELEGRAM_BOT_TOKEN` | Render / `.env` | `src/config.js`, `src/alerts/notifier.js` | Optional Telegram Bot API token; never logged or exposed (`SEC-06`) |
+| `RESEND_API_KEY`, `SMTP_URL`, `ALERT_FROM_EMAIL` | Render / `.env` | `src/config.js`, `src/alerts/notifier.js` | Optional email alert delivery credentials (`ALERT_FROM_EMAIL` required when a provider is set) |
 
 ## Build, deploy, runtime
 - Local: `docker compose up -d db`, `npm run migrate`, `npm run seed`, `npm start` (or `docker compose up --build`).
@@ -172,7 +177,9 @@ erDiagram
 - Production: Render Web Service (auto-deploy from `main`, runs migrations before start) + Neon PostgreSQL (`D-002`).
 
 ## Boundaries
-External hydrological data contracts are formally tracked in `docs/agents/CONTRACTS.md`:
+Provided and external contracts are formally tracked in `docs/agents/CONTRACTS.md`:
 - `C-001` — Open-Meteo Flood API (Copernicus EMS GloFAS v4, daily `m³/s` across 6 verified Sibiu/Cibin/Hârtibaciu/Olt cells).
 - `C-002` — INHGA (`hidro.ro`) HTML warnings and daily narrative bulletins.
 - `C-003` — ABA Olt historical daily hydro PDF format (`Raport zilnic date hidro`, archival reference for `CA/CI/CP`).
+- `C-004` — Phase 2 ingestion trigger (`POST /api/internal/ingest`) and read-only domain APIs (`/api/stations`, `/api/warnings`, `/api/data-quality`).
+- `C-005` — Phase 3 SSR screens (`DS-01`..`DS-07`), station/locality detail APIs, subscriber alerts/subscriptions APIs, and admin APIs.
