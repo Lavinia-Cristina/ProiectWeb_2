@@ -87,7 +87,7 @@ npm run screenshots
 | DOD-01 | `DATA.md` documentează sursele oficiale INHGA (`hidro.ro`), ABA Olt (`apeolt.ro`) și Open-Meteo GloFAS cu fixture-uri reale | OK | [`docs/DATA.md`](docs/DATA.md) + 15 fixture-uri cu manifest SHA-256 în `docs/data/fixtures/` + PDF oficial ABA Olt (`docs/field/Raport Masuratori Hidro Web08042022.pdf`) |
 | DOD-02 | Minim 14 zile de date reale colectate live pentru minim 5 stații | OK | `https://coteleraurilor.onrender.com/api/data-quality`: `37` citiri/stație și `31` zile istorice reale actualizate până la `2026-12-16` pentru toate cele 6 stații |
 | DOD-03 | Minim 6 teste automate pentru histereză și „creștere rapidă” pe serii cu găuri | OK | [`test/twist.test.js`](test/twist.test.js) (8/8 PASS: 3 teste histereză, 4 teste creștere rapidă cu găuri și timestamp-uri neuniforme, 1 test propagare) |
-| DOD-04 | Alertă Telegram reală livrată și deduplicată | **PARTIAL** | Codul (`src/alerts/notifier.js`, `src/alerts/evaluator.js`) și deduplicarea atomică (`alerts.dedup_key`) sunt verificate în `test/alerts.test.js` și `test/phase3.integration.test.js`; lipsește configurarea `TELEGRAM_BOT_TOKEN` pe Render și dovada unei livrări live pe telefon |
+| DOD-04 | Alertă Telegram reală livrată și deduplicată | OK | `TELEGRAM_BOT_TOKEN` activ pe Render („Canal Telegram: Activ” pe `https://coteleraurilor.onrender.com/alerte`), livrare live pe telefon confirmată prin `POST /api/subscriptions/:id/test` (`2026-12-16`); deduplicare atomică `alerts.dedup_key` verificată în `test/alerts.test.js` și `test/phase3.integration.test.js` |
 | DOD-05 | Pagina publică a localității validată cu 3 persoane dintr-o localitate afectată de inundații | OK | [`docs/FIELD.md`](docs/FIELD.md) — 3 interviuri reale (`Sandu Mihai`, `Tofalvi Ana`, `Botea Loredana`, Sibiu, `2026-12-13`) reflectate în `/localitati/:slug` (`DS-04`) |
 | DOD-06 | `FIELD.md` completat cu fișa de teren, poza mirei și comparația cu valoarea oficială | OK | [`docs/FIELD.md`](docs/FIELD.md) + 3 fotografii reale ale mirei Râul Cibin din `2026-12-12 13:21` în `docs/field/` + comparație cu INHGA, ABA Olt și GloFAS |
 
@@ -116,7 +116,5 @@ npm run screenshots
 
 ## 5. Ce nu am terminat (stare onestă la `2026-12-16`)
 
-1. **`DOD-04` (Alertă Telegram live pe producție) — `PARTIAL`:** adaptorul Telegram Bot API și deduplicarea `dedup_key` sunt implementate și testate automat, dar necesită setarea variabilei `TELEGRAM_BOT_TOKEN` în Render și trimiterea unei notificări reale de test din `/alerte`.
-2. **Video demo (3–5 minute pe URL-ul live):** de înregistrat cu voce pe `https://coteleraurilor.onrender.com` (flux principal + Twist) și de adăugat link-ul în acest fișier înainte de predarea finală (`10 ianuarie 2027`).
-3. **Intrări finale în `AI_LOG.md`:** de completat manual de autor cu sesiunile din Faza 2, Faza 3 și Faza 4 (și `RESPONSE.md` după raportul AI).
-4. **Sincronizare deploy live & re-verificare capturi pe Render:** toate cele 14 capturi Light/Dark (`docs/design/screens/DS-01..DS-07.<light|dark>.png`) au fost generate și verificate local pe codul actualizat (`2026-12-16`, `7/7 PASS`, `375px` mobile OK); după push pe `main` (auto-deploy Render), se poate rula opțional `npm run screenshots` direct pe `https://coteleraurilor.onrender.com`.
+1. **Video demo (3–5 minute pe URL-ul live):** de înregistrat cu voce pe `https://coteleraurilor.onrender.com` (flux principal + Twist) și de adăugat link-ul în acest fișier înainte de predarea finală (`10 ianuarie 2027`).
+2. **Intrări finale în `AI_LOG.md`:** de completat manual de autor cu sesiunile din Faza 2, Faza 3 și Faza 4 (și `RESPONSE.md` după raportul AI).
