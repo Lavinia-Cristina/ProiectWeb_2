@@ -13,7 +13,8 @@
     "ingest": "node --env-file-if-exists=.env src/ingest/runner.js",
     "start": "npm run migrate && node --env-file-if-exists=.env src/server.js",
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
-    "lint": "eslint src test",
+    "screenshots": "node scripts/screenshots.mjs",
+    "lint": "eslint src test scripts",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
-    "eslint": "^9.35.0"
+    "eslint": "^9.35.0",
+    "playwright": "^1.66.0"
   }
 }

@@ -1,6 +1,6 @@
 # TODO — P36 · Cotele râurilor și alerte de inundații (Râul Cibin · Sibiu)
 
-Lista de task-uri operaționale, aliniată cu [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) și deciziile aprobate (`D-001`..`D-007`).
+Lista de task-uri operaționale, aliniată cu [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) și deciziile aprobate (`D-001`..`D-009`).
 
 ## Faza 1 — Checkpoint P2 (Schema, Date reale, Field & Plan Twist)
 - [x] Verificare surse reale live (`hidro.ro`, `apeolt.ro` + `storage.rcs-rds.ro`, Open-Meteo Flood API / GloFAS v4) și salvare fixture-uri cu SHA-256 în `docs/data/fixtures/` (`DOD-01`, `D-006`)
@@ -11,7 +11,7 @@ Lista de task-uri operaționale, aliniată cu [`docs/REQUIREMENTS.md`](docs/REQU
 - [x] Decizii `D-006`, `D-007` + contracte externe `C-001`..`C-003` în ledger
 - [x] Motor pur Twist [`src/domain/twist.js`](src/domain/twist.js) + 8 teste unitare pe histereză, serii cu goluri și propagare în aval [`test/twist.test.js`](test/twist.test.js) (`TWIST-01`, `TWIST-02`, `TWIST-03`, `DOD-03`)
 - [x] Pornire Docker Desktop local și rulare `npm test` complet (27/27 PASS pe `postgres:16`, inclusiv `test/domain-schema.integration.test.js`)
-- [ ] Completare `AI_LOG.md` (contribuție umană) și predare Checkpoint P2
+- [x] Completare `AI_LOG.md` (contribuție umană) și predare Checkpoint P2
 
 ## Faza 2 — Ingestie live (≥ 14 zile) și API domeniu
 - [x] Seed idempotent pentru cele 6 stații verificate (`gura-raului-cibin`, `cristian-cibin`, `sibiu-cibin`, `casolt-hartibaciu`, `talmaciu-cibin`, `cornet-olt`) și localitățile din aval (Șelimbăr/Mohu, Tălmaciu, Boița)
@@ -31,4 +31,4 @@ Lista de task-uri operaționale, aliniată cu [`docs/REQUIREMENTS.md`](docs/REQU
 
 ## Faza 4 — Validare umană și finisare
 - [x] Realizare discuții reale cu 3 persoane dintr-o localitate afectată de inundații și completare [`docs/FIELD.md`](docs/FIELD.md) + ajustare `DS-04` + închidere `Q-004` și `CONTEXT.md` (`DOD-05`)
-- [ ] Alegere și configurare unealtă automată de screenshot Light/Dark (`Q-002`) și verificare vizuală pe toate ecranele
+- [x] Alegere și configurare unealtă automată de screenshot Light/Dark (`Q-002`) și verificare vizuală pe toate ecranele (`npm run screenshots`, `docs/design/screens/DS-01..DS-07.<light|dark>.png`)

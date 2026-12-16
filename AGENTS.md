@@ -100,7 +100,8 @@ npm run lint
 npm test
 npm audit --omit=dev --audit-level=high
 
-# Screenshot (visual app): not set yet (pending Q-002)
+# Screenshot (visual app, Q-002): Playwright Chromium Light & Dark + 375px mobile check
+npm run screenshots
 ```
 
 ## 3. Layout
@@ -124,6 +125,6 @@ Never push, tag, release, or deploy without the user's explicit go.
 - `npm run lint` passes (ESLint + syntax checks).
 - `npm test` passes against a real PostgreSQL 16 instance.
 - `npm audit --omit=dev --audit-level=high` passes.
-- Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md` (pending `Q-002`; Phase A+B skeleton checked manually in browser).
+- Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md` (via `npm run screenshots`, saved in `docs/design/screens/`).
 - `python3 docs/agents/tools/ledger-lint.py` passes.
 - New practices recorded as `candidate` patterns; open points recorded as `Q-` entries.

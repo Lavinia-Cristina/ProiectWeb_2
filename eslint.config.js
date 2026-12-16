@@ -21,12 +21,12 @@ const browserGlobals = {
 export default [
   js.configs.recommended,
   {
-    files: ['src/**/*.js', 'test/**/*.js'],
+    files: ['src/**/*.js', 'test/**/*.js', 'scripts/**/*.mjs'],
     ignores: ['src/public/**/*.js'],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: 'module',
-      globals: nodeGlobals,
+      globals: { ...nodeGlobals, ...browserGlobals },
     },
     rules: {
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],

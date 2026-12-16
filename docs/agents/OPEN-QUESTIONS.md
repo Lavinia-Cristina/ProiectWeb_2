@@ -10,7 +10,7 @@
 
 ## Index
 - Q-001 · What tech stack, framework, and runtime will this project use? · _answered_
-- Q-002 · How do we screenshot this app (light and dark)?
+- Q-002 · How do we screenshot this app (light and dark)? · _answered_
 - Q-003 · What data sources or external APIs provide river levels and flood alerts? · _answered_
 - Q-004 · What are the flood alert threshold levels, domain terms, and user roles? · _answered_
 - Q-005 · What is the release and deployment flow (branches, hosting, environments)? · _answered_
@@ -24,8 +24,9 @@
 - **Who answers:** Project owner
 
 ## Q-002 · How do we screenshot this app (light and dark)?
-- **Status:** open
-- **Blocks:** Automated UI screenshot verification command in AGENTS.md section 2 and `/build` UI checks (Phase A+B skeleton checked manually in browser; tool to be chosen before visual domain screens).
+- **Status:** answered
+- **Answered:** 2026-12-16 — Playwright (Chromium headless) in `devDependencies` via `npm run screenshots` (`scripts/screenshots.mjs`), defaulting to `https://coteleraurilor.onrender.com` (with `SCREENSHOT_BASE_URL` override for local runs), saving desktop Light & Dark captures to `docs/design/screens/DS-01..DS-07.<light|dark>.png` and verifying zero horizontal scroll and zero CSP/console errors on mobile (`375px`).
+- **Blocks:** Automated UI screenshot verification command in AGENTS.md section 2 and `/build` UI checks.
 - **Who answers:** Project owner
 
 ## Q-003 · What data sources or external APIs provide river levels and flood alerts?
