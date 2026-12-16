@@ -255,6 +255,7 @@ describe('Phase 3 screens, Twist alerts, SEC-06 privacy & Admin RBAC (real Postg
 
   it('renders DS-02, DS-03, DS-04, DS-06 with strict CSP, zero inline style, and live detail JSON APIs', async () => {
     // DS-02: Home dashboard & map
+    const internalCodePattern = /\b(?:TWIST-\d+|DS-\d+|SEC-\d+|DOD-\d+|Twist)\b/i;
     const homeRes = await fetch(`${baseUrl}/`);
     assert.equal(homeRes.status, 200);
     assert.doesNotMatch(homeRes.headers.get('content-security-policy') || '', /unsafe-inline/);
@@ -262,6 +263,7 @@ describe('Phase 3 screens, Twist alerts, SEC-06 privacy & Admin RBAC (real Postg
     assert.match(homeHtml, /P36 · Râul Cibin · Sibiu/);
     assert.doesNotMatch(homeHtml, /Bazinul Olt/i);
     assert.doesNotMatch(homeHtml, /\bstyle=/i);
+    assert.doesNotMatch(homeHtml, internalCodePattern);
     assert.match(homeHtml, /Sibiu — Râul Cibin/);
     assert.match(homeHtml, /href="\/localitati"/);
     assert.match(homeHtml, /href="\/calitate-date"/);
@@ -272,6 +274,8 @@ describe('Phase 3 screens, Twist alerts, SEC-06 privacy & Admin RBAC (real Postg
     assert.equal(stPageRes.status, 200);
     const stHtml = await stPageRes.text();
     assert.doesNotMatch(stHtml, /\bstyle=/i);
+    assert.doesNotMatch(stHtml, internalCodePattern);
+    assert.doesNotMatch(stHtml, /\d\s{2,}cm/);
     assert.match(stHtml, /<svg\b/);
     assert.match(stHtml, /300 cm/);
     assert.match(stHtml, /350 cm/);
@@ -295,12 +299,14 @@ describe('Phase 3 screens, Twist alerts, SEC-06 privacy & Admin RBAC (real Postg
     assert.equal(locIndexRes.status, 200);
     const locIndexHtml = await locIndexRes.text();
     assert.doesNotMatch(locIndexHtml, /\bstyle=/i);
+    assert.doesNotMatch(locIndexHtml, internalCodePattern);
     assert.match(locIndexHtml, /Mohu \/ Șelimbăr/);
 
     const locRes = await fetch(`${baseUrl}/localitati/mohu-selimbar`);
     assert.equal(locRes.status, 200);
     const locHtml = await locRes.text();
     assert.doesNotMatch(locHtml, /\bstyle=/i);
+    assert.doesNotMatch(locHtml, internalCodePattern);
     assert.match(locHtml, /Râul tău acum/);
     assert.match(locHtml, /45\s*min/i);
     assert.match(locHtml, /112/);
@@ -322,8 +328,11 @@ describe('Phase 3 screens, Twist alerts, SEC-06 privacy & Admin RBAC (real Postg
     assert.equal(dqPageRes.status, 200);
     const dqHtml = await dqPageRes.text();
     assert.doesNotMatch(dqHtml, /\bstyle=/i);
+    assert.doesNotMatch(dqHtml, internalCodePattern);
     assert.match(dqHtml, /Calitatea datelor/i);
     assert.match(dqHtml, /open_meteo_flood/);
+    assert.match(dqHtml, /Activ \/ OK/);
+    assert.doesNotMatch(dqHtml, /Pericol · CP/);
   });
 
   it('enforces subscriber auth, owner isolation, Twist alert deduplication & SEC-06 privacy (DS-05)', async () => {
@@ -444,7 +453,9 @@ describe('Phase 3 screens, Twist alerts, SEC-06 privacy & Admin RBAC (real Postg
 
     const alertePage = await fetch(`${baseUrl}/alerte`, { headers: { cookie: subACookie } });
     assert.equal(alertePage.status, 200);
-    assert.doesNotMatch(await alertePage.text(), /\bstyle=/i);
+    const alerteHtml = await alertePage.text();
+    assert.doesNotMatch(alerteHtml, /\bstyle=/i);
+    assert.doesNotMatch(alerteHtml, /\b(?:TWIST-\d+|DS-\d+|SEC-\d+|DOD-\d+|Twist)\b/i);
 
     // Test-send endpoint: 200 when configured, 503 when channel unconfigured
     const testSendOk = await fetch(`${baseUrl}/api/subscriptions/${tgSub.id}/test`, {
@@ -514,6 +525,7 @@ describe('Phase 3 screens, Twist alerts, SEC-06 privacy & Admin RBAC (real Postg
     assert.equal(adminPage.status, 200);
     const adminHtml = await adminPage.text();
     assert.doesNotMatch(adminHtml, /\bstyle=/i);
+    assert.doesNotMatch(adminHtml, /\b(?:TWIST-\d+|DS-\d+|SEC-\d+|DOD-\d+|Twist)\b/i);
     assert.match(adminHtml, /Panou administrare/i);
 
     // Invalid threshold order (CA >= CI) -> 400

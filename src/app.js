@@ -52,6 +52,8 @@ export function createApp({
   app.use(express.urlencoded({ extended: false, limit: '16kb' }));
   app.use('/public', express.static(PUBLIC_DIR));
 
+  app.get('/favicon.ico', (_req, res) => res.status(204).end());
+
   app.get('/health', async (_req, res) => {
     try {
       await pool.query('SELECT 1');

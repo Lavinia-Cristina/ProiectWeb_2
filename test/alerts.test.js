@@ -10,6 +10,7 @@ import {
   createNotifier,
   maskDestination,
 } from '../src/alerts/notifier.js';
+import { renderSourceStatusBadge } from '../src/views/layout.js';
 
 describe('Station metrics, trends & CSP-safe SVG chart (D-005, D-006, D-009)', () => {
   it('computes 6h / 12h / 24h trends without mixing cm and m3/s units', () => {
@@ -209,5 +210,26 @@ describe('Alert deduplication & SEC-06 notifier hygiene (D-009, SEC-06)', () => 
     });
     assert.equal(unconfiguredEmail.ok, false);
     assert.equal(unconfiguredEmail.configured, false);
+  });
+});
+
+describe('UI source status badges & citizen-facing hygiene', () => {
+  it('renders ingestion source status badges without hydrological CP/CA/Normal labels', () => {
+    const okBadge = renderSourceStatusBadge('ok');
+    assert.match(okBadge, /status-badge--normal/);
+    assert.match(okBadge, /Activ \/ OK/);
+    assert.doesNotMatch(okBadge, />Normal</);
+    assert.doesNotMatch(okBadge, /\bstyle=/i);
+
+    const partialBadge = renderSourceStatusBadge('partial');
+    assert.match(partialBadge, /status-badge--atentie/);
+    assert.match(partialBadge, /Parțial/);
+    assert.doesNotMatch(partialBadge, /Atenție/);
+
+    const errBadge = renderSourceStatusBadge('error');
+    assert.match(errBadge, /status-badge--pericol/);
+    assert.match(errBadge, /Eroare sursă/);
+    assert.doesNotMatch(errBadge, /Pericol/);
+    assert.doesNotMatch(errBadge, /CP/);
   });
 });

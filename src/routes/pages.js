@@ -15,6 +15,7 @@ import {
   formatDurationRo,
   formatMetersAndDm,
   renderLayout,
+  renderSourceStatusBadge,
   renderStatusBadge,
   renderThresholdLegend,
   renderTrendChips,
@@ -113,7 +114,7 @@ function renderDashboardMap(stations) {
           </div>
         </div>
         <div class="state-actions">
-          <a class="btn btn-primary btn-sm" id="panel-station-link" href="/statii/${escapeHtml(selected.slug)}">Vezi graficul și regula Twist</a>
+          <a class="btn btn-primary btn-sm" id="panel-station-link" href="/statii/${escapeHtml(selected.slug)}">Vezi graficul și evoluția stației</a>
         </div>
       </aside>`
     : '';
@@ -134,7 +135,7 @@ function renderDashboardMap(stations) {
             <path class="map-river-tributary" d="M 650 65 Q 610 130 580 230 L 575 262"></path>
             <path class="map-river-main" d="M 70 355 Q 160 315 270 252 T 450 198 T 575 262 T 680 355 L 755 410"></path>
             <text class="map-svg-flow" x="72" y="392">Amonte (Cindrel) ↗</text>
-            <text class="map-svg-label" x="340" y="176">Râul Cibin</text>
+            <text class="map-svg-label" x="310" y="150">Râul Cibin</text>
             <text class="map-svg-label" x="620" y="138">Râul Hârtibaciu</text>
             <text class="map-svg-flow" x="595" y="428">↘ Aval · Confluență Râul Olt</text>
           </svg>
@@ -175,14 +176,14 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
         ? `<section class="state-panel" aria-labelledby="stations-empty-heading">
             ${renderStatusBadge('stale')}
             <h2 id="stations-empty-heading">Nu există stații hidrometrice încărcate</h2>
-            <p class="lead">Rulează seed-ul de domeniu sau declanșează ingestia programată pentru a afișa rețeaua Râul Cibin — Județul Sibiu.</p>
+            <p class="lead">Datele stațiilor nu au fost încărcate încă. Reîncearcă după următoarea actualizare automată a rețelei Râul Cibin — Județul Sibiu.</p>
           </section>`
         : `${renderDashboardMap(stations)}
           <section class="card stack-md" aria-labelledby="stations-list-heading">
             <div class="filter-bar">
               <div>
                 <h2 id="stations-list-heading">Stații hidrometrice monitorizate (${stations.length})</h2>
-                <p class="muted">Ordonate din amonte spre aval; apasă pe o stație pentru graficul pe 7 / 30 / 90 zile și regula Twist.</p>
+                <p class="muted">Ordonate din amonte spre aval; apasă pe o stație pentru graficul pe 7 / 30 / 90 zile, histereză și detecția creșterii rapide.</p>
               </div>
               <div class="filter-chips" role="group" aria-label="Filtrare stații după stare">
                 <button type="button" class="filter-chip" data-station-filter="all" aria-pressed="true">Toate (${stations.length})</button>
@@ -363,7 +364,7 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
         <div class="page-header-copy">
           <p class="eyebrow"><a href="/">← Înapoi la toate stațiile</a> · Râul ${escapeHtml(station.river_name)} · Jud. ${escapeHtml(station.county)}</p>
           <h1>${escapeHtml(station.name)}</h1>
-          <p class="lead">Serie istorică pe ${days} zile, praguri oficiale CA / CI / CP și evaluare live Twist (histereză și creștere rapidă pe serii cu găuri).</p>
+          <p class="lead">Serie istorică pe ${days} zile, praguri oficiale CA / CI / CP, stabilizare prin histereză și detecție automată a creșterilor rapide.</p>
         </div>
         <div class="header-actions">
           ${renderStatusBadge(evaluation.status)}
@@ -398,7 +399,7 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
         <div class="card-header">
           <div>
             <h2 id="chart-heading">Evoluție istorică (${days} zile)</h2>
-            <p class="muted">Grafic SVG generat server-side fără librării externe, conform politicii CSP stricte.</p>
+            <p class="muted">Evoluția citirilor înregistrate în intervalul selectat și pragurile oficiale CA / CI / CP.</p>
           </div>
           <nav class="filter-chips" aria-label="Interval grafic">${daysTabs}</nav>
         </div>
@@ -410,14 +411,14 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
       </section>
 
       <div class="two-col-grid">
-        <section class="card stack-sm" aria-labelledby="twist-hysteresis-heading">
-          <h2 id="twist-hysteresis-heading">Histereză activă (TWIST-01)</h2>
-          <p class="muted">Intrare în alertă la <strong>CA = ${escapeHtml(station.ca_cm !== null ? `${station.ca_cm} cm` : 'nedocumentat')}</strong>; ieșire la <strong>Normal</strong> abia când cota scade sub <strong class="tabular">${escapeHtml(evaluation.hysteresis.exitThresholdCm !== null ? `${evaluation.hysteresis.exitThresholdCm} cm` : '—')}</strong> (CA − ${escapeHtml(station.hysteresis_drop_cm)} cm) timp de cel puțin <strong>${escapeHtml(station.hysteresis_hold_hours)} ore</strong> consecutiv.</p>
+        <section class="card stack-sm" aria-labelledby="hysteresis-heading">
+          <h2 id="hysteresis-heading">Histereză activă (stabilizare alerte)</h2>
+          <p class="muted">Intrare în alertă la <strong>CA = ${escapeHtml(station.ca_cm !== null ? `${station.ca_cm} cm` : 'nedocumentat')}</strong>; ieșire la <strong>Normal</strong> abia când cota scade sub <strong>${escapeHtml(evaluation.hysteresis.exitThresholdCm !== null ? `${evaluation.hysteresis.exitThresholdCm} cm` : '—')}</strong> (CA − ${escapeHtml(station.hysteresis_drop_cm)} cm) timp de cel puțin <strong>${escapeHtml(station.hysteresis_hold_hours)} ore</strong> consecutiv.</p>
           <p class="status-note">Stare histereză: <strong>${evaluation.hysteresis.hysteresisActive ? 'Histereză activă (menține alerta împotriva oscilațiilor)' : 'În afara benzii de histereză'}</strong>.</p>
         </section>
 
-        <section class="card stack-sm" aria-labelledby="twist-rapid-heading">
-          <h2 id="twist-rapid-heading">Detecție creștere rapidă (TWIST-02)</h2>
+        <section class="card stack-sm" aria-labelledby="rapid-rise-heading">
+          <h2 id="rapid-rise-heading">Detecție creștere rapidă</h2>
           <p class="muted">Fereastră glisantă <strong>${escapeHtml(station.rapid_rise_window_hours)} h</strong> (prag <strong>${escapeHtml(station.rapid_rise_cm_per_hour)} cm/h</strong> sau +30 cm continuu). Golurile &gt; 3h nu sunt interpolate artificial.</p>
           <p class="status-note">
             Rezultat: <strong>${evaluation.rapid_rise.rapidRise ? 'Creștere rapidă detectată' : 'Fără creștere rapidă'}</strong> ·
@@ -519,7 +520,7 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
       activeNav: 'localities',
       body: `<div class="page-header">
         <div class="page-header-copy">
-          <p class="eyebrow">Pagini publice în limbaj simplu (DS-04)</p>
+          <p class="eyebrow">Informații pe înțelesul tuturor · Localități din aval</p>
           <h1>Localități monitorizate în aval</h1>
           <p class="lead">Alege localitatea ta pentru a vedea starea râului fără jargon tehnic, explicația pragurilor CA / CI / CP, timpul estimat de propagare și numerele de urgență.</p>
         </div>
@@ -741,12 +742,7 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
         : `<div class="plain-thresholds">
             ${dq.latest_runs_by_source
               .map((run) => {
-                const badge =
-                  run.status === 'ok'
-                    ? renderStatusBadge('normal')
-                    : run.status === 'partial'
-                      ? renderStatusBadge('atentie')
-                      : renderStatusBadge('pericol');
+                const badge = renderSourceStatusBadge(run.status);
                 return `<article class="card stack-sm">
                   <div class="station-card-top">
                     <h3><code>${escapeHtml(run.source_code)}</code></h3>
@@ -766,7 +762,7 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
       activeNav: 'quality',
       body: `<div class="page-header">
         <div class="page-header-copy">
-          <p class="eyebrow">Transparență surse și prospețime (DS-06)</p>
+          <p class="eyebrow">Transparență surse și prospețime date</p>
           <h1>Calitatea datelor și rulări de ingestie</h1>
           <p class="lead">Fiecare sursă rulează izolat (Open-Meteo Copernicus GloFAS v4, INHGA hidro.ro, arhivă ABA Olt), astfel încât eroarea sau blocajul WAF al unei surse nu oprește colectarea celorlalte.</p>
         </div>
@@ -891,7 +887,7 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
       activeNav: 'alerts',
       body: `<div class="page-header">
         <div class="page-header-copy">
-          <p class="eyebrow">Abonat: ${escapeHtml(req.user.username)} (DS-05)</p>
+          <p class="eyebrow">Cont abonat · ${escapeHtml(req.user.username)}</p>
           <h1>Abonamente alerte Email &amp; Telegram</h1>
           <p class="lead">Configurează notificări deduplicate per stație și/sau localitate din aval. Destinațiile tale private nu sunt expuse niciodată pe paginile publice.</p>
         </div>
@@ -901,12 +897,12 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
         <article class="kpi-card">
           <span class="kpi-label">Canal Telegram</span>
           <span class="kpi-value">${tgReady ? 'Activ' : 'Neconfigurat'}</span>
-          <span class="kpi-sub">${tgReady ? 'Bot Telegram configurat pe server' : 'Necesită TELEGRAM_BOT_TOKEN pe server'}</span>
+          <span class="kpi-sub">${tgReady ? 'Notificările Telegram sunt active' : 'Canalul Telegram nu este activat momentan de administrator'}</span>
         </article>
         <article class="kpi-card">
           <span class="kpi-label">Canal Email</span>
           <span class="kpi-value">${emailReady ? 'Activ' : 'Neconfigurat'}</span>
-          <span class="kpi-sub">${emailReady ? 'Server SMTP / API Email activ' : 'Necesită SMTP_URL sau RESEND_API_KEY + ALERT_FROM_EMAIL'}</span>
+          <span class="kpi-sub">${emailReady ? 'Notificările prin email sunt active' : 'Canalul Email nu este activat momentan de administrator'}</span>
         </article>
         <article class="kpi-card">
           <span class="kpi-label">Abonamentele tale</span>
@@ -954,7 +950,7 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
               <option value="atentie">CA — Cota de Atenție (recomandat)</option>
               <option value="inundatie">CI — Cota de Inundație</option>
               <option value="pericol">CP — Cota de Pericol</option>
-              <option value="rapid_rise">Doar creștere rapidă (Twist)</option>
+              <option value="rapid_rise">Doar creștere rapidă a nivelului</option>
             </select>
           </div>
           <div class="actions">
@@ -1074,13 +1070,13 @@ export function createPagesRouter({ pool, notifier = null } = {}) {
       activeNav: 'admin',
       body: `<div class="page-header">
         <div class="page-header-copy">
-          <p class="eyebrow">Acces protejat server-side · rol admin (DS-07)</p>
+          <p class="eyebrow">Administrare rețea hidrometrică · rol admin</p>
           <h1>Panou administrare hidrologică</h1>
           <p class="lead">Configurează pragurile oficiale CA / CI / CP, parametrii de histereză (X cm / Y ore), timpii de propagare în aval și declanșează manual ingestia sau evaluarea alertelor.</p>
         </div>
         <div class="header-actions">
           <button type="button" id="admin-run-ingest" class="btn btn-primary btn-sm">Rulează ingestie acum</button>
-          <button type="button" id="admin-run-eval" class="btn btn-secondary btn-sm">Evaluează alerte Twist</button>
+          <button type="button" id="admin-run-eval" class="btn btn-secondary btn-sm">Evaluează alertele acum</button>
         </div>
       </div>
 

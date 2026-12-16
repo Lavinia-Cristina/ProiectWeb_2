@@ -880,15 +880,20 @@ h3 {
 /* DS-02 Schematic Map & Pins */
 .map-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+}
+
+.map-layout > * {
+  min-width: 0;
 }
 
 .basin-map-canvas {
   position: relative;
   width: 100%;
+  max-width: 100%;
   aspect-ratio: 16 / 9;
-  min-height: 17rem;
+  min-height: 15rem;
   background-color: var(--color-map-land);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);

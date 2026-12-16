@@ -61,6 +61,18 @@ export function renderStatusBadge(statusCode) {
   return `<span class="status-badge status-badge--${escapeHtml(meta.code)}"><span aria-hidden="true">${escapeHtml(meta.symbol)}</span><span>${escapeHtml(meta.label)}</span></span>`;
 }
 
+const SOURCE_STATUS_META = {
+  ok: { tone: 'normal', symbol: '●', label: 'Activ / OK' },
+  partial: { tone: 'atentie', symbol: '▲', label: 'Parțial' },
+  running: { tone: 'stale', symbol: '○', label: 'În curs' },
+  error: { tone: 'pericol', symbol: '■', label: 'Eroare sursă' },
+};
+
+export function renderSourceStatusBadge(runStatus) {
+  const meta = SOURCE_STATUS_META[runStatus] || SOURCE_STATUS_META.error;
+  return `<span class="status-badge status-badge--${escapeHtml(meta.tone)}"><span aria-hidden="true">${escapeHtml(meta.symbol)}</span><span>${escapeHtml(meta.label)}</span></span>`;
+}
+
 function formatTrendChip(label, delta, unit) {
   if (delta === null || delta === undefined) {
     return `<span class="trend-chip trend-chip--steady tabular">${escapeHtml(label)}: —</span>`;
@@ -210,6 +222,7 @@ export function renderLayout({
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg">
   <link rel="stylesheet" href="/public/styles.css">
 </head>
 <body>
